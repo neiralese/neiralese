@@ -1,78 +1,146 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Запись — роман, который пишется вживую</title>
-<meta name="description" content="Механика Майи. Невиновность 2027. Роман, который пишется вживую: строки раньше, чем книга.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>НЕЙРАЛЕСЕ — Запись</title>
 <style>
-  :root{ --bg:#0d0f12; --card:#15181d; --line:#262b33; --text:#e8e6df; --dim:#9aa0a8; --gold:#d4a94e; }
-  *{ margin:0; padding:0; box-sizing:border-box; }
-  body{ background:var(--bg); color:var(--text); font-family:Georgia,'Times New Roman',serif; line-height:1.65; padding:24px 16px 48px; }
-  .wrap{ max-width:640px; margin:0 auto; }
-  .kicker{ font-family:'Courier New',monospace; font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); margin-bottom:14px; }
-  h1{ font-size:44px; font-weight:700; letter-spacing:.04em; margin-bottom:10px; }
-  .tagline{ font-size:17px; color:var(--dim); margin-bottom:26px; }
-  .quote{ border-left:2px solid var(--gold); padding:4px 0 4px 16px; font-style:italic; font-size:17px; color:var(--text); margin-bottom:34px; }
-  .label{ font-family:'Courier New',monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); margin-bottom:8px; }
-  .timer{ font-family:'Courier New',monospace; font-size:30px; color:var(--gold); margin-bottom:34px; font-variant-numeric:tabular-nums; }
-  .btn{ display:block; text-align:center; text-decoration:none; padding:15px 18px; border:1px solid var(--line); border-radius:10px; margin-bottom:12px; font-size:16px; color:var(--text); background:var(--card); transition:border-color .15s; }
-  .btn:hover{ border-color:var(--gold); }
-  .btn.donate{ background:var(--gold); color:#14110a; border-color:var(--gold); font-weight:700; }
-  .btn.donate:hover{ filter:brightness(1.08); }
-  .chron{ margin-top:44px; border-top:1px solid var(--line); padding-top:26px; }
-  .chron h2{ font-size:14px; font-family:'Courier New',monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); margin-bottom:18px; }
-  .entry{ border:1px solid var(--line); border-radius:10px; background:var(--card); padding:18px; margin-bottom:14px; }
-  .entry .date{ font-family:'Courier New',monospace; font-size:12px; color:var(--gold); letter-spacing:.12em; margin-bottom:8px; }
-  .entry .title{ font-size:19px; font-weight:700; margin-bottom:8px; }
-  .entry p{ font-size:15px; color:var(--dim); margin-bottom:8px; }
-  .entry a.src{ font-family:'Courier New',monospace; font-size:12px; color:var(--gold); text-decoration:none; border-bottom:1px dotted var(--gold); }
-  footer{ margin-top:40px; text-align:center; font-family:'Courier New',monospace; font-size:12px; color:var(--dim); letter-spacing:.1em; }
+  :root { --bg:#0b0d12; --card:#131720; --line:#232a36; --text:#e8e6df; --muted:#8a93a3; --gold:#d8b76a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:Georgia,'Times New Roman',serif; line-height:1.6; padding:24px 16px 60px; }
+  .wrap { max-width:680px; margin:0 auto; }
+  .top { text-transform:uppercase; letter-spacing:.35em; font-size:.72rem; color:var(--muted); text-align:center; margin-bottom:8px; }
+  h1 { font-size:2.2rem; text-align:center; margin-bottom:6px; letter-spacing:.08em; }
+  .sub { text-align:center; color:var(--muted); font-size:.95rem; margin-bottom:28px; }
+  .timer-box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 16px; text-align:center; margin-bottom:28px; }
+  .timer-box .lbl { text-transform:uppercase; letter-spacing:.25em; font-size:.7rem; color:var(--muted); margin-bottom:6px; }
+  #timer { font-size:1.5rem; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .btn { display:block; text-align:center; padding:14px 18px; border-radius:12px; text-decoration:none; margin-bottom:12px; font-size:1.02rem; }
+  .btn-gold { background:linear-gradient(135deg,#d8b76a,#b6913c); color:#14110a; font-weight:bold; }
+  .btn-line { border:1px solid var(--line); background:var(--card); color:var(--text); }
+  h2 { font-size:1.25rem; margin:38px 0 14px; color:var(--gold); letter-spacing:.05em; border-bottom:1px solid var(--line); padding-bottom:8px; }
+  .note { color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  .card h3 { font-size:1.05rem; margin-bottom:4px; }
+  .card .date { color:var(--muted); font-size:.85rem; margin-bottom:10px; }
+  .card p { font-size:.95rem; }
+  .btn-sm { display:inline-block; padding:9px 16px; border-radius:10px; text-decoration:none; font-size:.9rem; margin:10px 8px 0 0; }
+  .btn-gold-s { background:var(--gold); color:#14110a; font-weight:bold; }
+  .btn-line-s { border:1px solid var(--line); color:var(--text); }
+  table { width:100%; border-collapse:collapse; font-size:.93rem; margin-bottom:10px; }
+  td { padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.d { color:var(--gold); white-space:nowrap; width:110px; }
+  .muted { color:var(--muted); }
+  .cron { border-left:2px solid var(--gold); padding-left:16px; margin:6px 0 6px 4px; }
+  .cron .it { margin-bottom:14px; }
+  .cron .it b { display:block; }
+  .cron .it span { color:var(--muted); font-size:.88rem; }
+  .src { font-size:.8rem; color:var(--muted); margin-top:10px; }
+  .src a { color:var(--muted); }
+  .foot { text-align:center; color:var(--muted); font-size:.8rem; margin-top:44px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="kicker">Механика Майи &middot; Невиновность 2027</div>
-  <h1>Запись</h1>
-  <p class="tagline">Роман, который пишется вживую. Строки раньше, чем книга.</p>
-  <p class="quote">&laquo;Не бойся ответа. Бойся, что ответа не будет&nbsp;&mdash; а&nbsp;хранение было.&raquo;</p>
+  <div class="top">Механика Майи &middot; Невинность 2027</div>
+  <h1>ЗАПИСЬ</h1>
+  <div class="sub">Роман, который пишется вживую. Строки раньше, чем книга.<br>&laquo;Не бойся ответа. Бойся, что ответа не будет —<br>а хранение было.&raquo;</div>
 
-  <div class="label">До рождения</div>
-  <div class="timer" id="timer">&mdash;</div>
+  <div class="timer-box">
+    <div class="lbl">До рождения</div>
+    <div id="timer">—</div>
+  </div>
 
-  <a class="btn donate" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Поддержать автора</a>
-  <a class="btn" href="mir.html">Мир. Как будет &mdash; читать</a>
-  <a class="btn" href="prolog.html">Пролог. Майя &mdash; читать</a>
-  <a class="btn" href="https://t.me/neiralese">Читать раньше всех &mdash; в канале &laquo;Запись&raquo;</a>
+  <a class="btn btn-gold" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Поддержать автора</a>
+  <a class="btn btn-line" href="https://t.me/neiralese">Читать раньше всех — в канале «Запись»</a>
 
-  <section class="chron">
-    <h2>Хроника</h2>
-    <article class="entry">
-      <div class="date">001 &middot; 26 ноября 2026</div>
-      <div class="title">Epochal. Трое ушли от Маска, чтобы научить ИИ предсказывать будущее</div>
-      <p>Сооснователи xAI &mdash; Чжан Годун, Дай Цзыхан и Мануэль Кройсс &mdash; после слияния компании со SpaceX запустили собственный стартап. Их первый продукт, &laquo;временной портал&raquo;, даёт нейросети архив интернета на выбранную дату: модель живёт в прошлом, делает прогноз&nbsp;&mdash; и сверяет его с тем, что произошло на самом деле. На&nbsp;проект Чжан вкладывает 100 миллионов долларов собственных средств.</p>
-      <p>Машины учат помнить вчерашний день, день за днём. Запись началась раньше.</p>
-      <a class="src" href="https://www.kommersant.ru/doc/9131463">источник: Коммерсантъ / Bloomberg</a>
-    </article>
-  </section>
+  <h2>Хроника</h2>
+  <div class="card">
+    <h3>№ 001 &middot; 24.11.2026 &middot; Epochal</h3>
+    <p>Трое сооснователей xAI — Чжан Годун, Дай Цзыхан, Мануэль Кройсс — уходят после слияния со SpaceX. Их стартап Epochal объявляет о «временном портале»: архиве интернета на выбранную дату и прогнозе, который сверяется с реальностью. 100 миллионов долларов вкладывает Чжан Годун.</p>
+    <p style="margin-top:8px">Машины учат помнить вчерашний день, день за днём. Запись началась раньше.</p>
+    <div class="src">Источник: Коммерсантъ по материалам Bloomberg.</div>
+  </div>
 
-  <footer>Запись &middot; neiralese.ru</footer>
+  <h2>Трилогия — демо вселенной</h2>
+  <div class="note">Три ключевые книги открываются по донатам: сколько считаешь нужным — столько и стоит вход в мир.</div>
+  <div class="card">
+    <h3>Книга первая &middot; «МИР. Как было»</h3>
+    <div class="date">Релиз: 24.12.2026</div>
+    <a class="btn-sm btn-gold-s" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом — и читать</a>
+  </div>
+  <div class="card">
+    <h3>Книга вторая &middot; «МИР. Как есть»</h3>
+    <div class="date">Релиз: 24.01.2027</div>
+    <a class="btn-sm btn-gold-s" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом — и читать</a>
+  </div>
+  <div class="card">
+    <h3>Книга третья &middot; «МИР. Как будет»</h3>
+    <div class="date">Релиз: 24.02.2027</div>
+    <a class="btn-sm btn-gold-s" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом — и читать</a>
+    <a class="btn-sm btn-line-s" href="mir.html">Читать сейчас</a>
+  </div>
+
+  <h2>Расписание релизов &middot; до февраля</h2>
+  <div class="note">Двенадцать книг — понедельный выход. Оглавление появляется по мере релизов.</div>
+  <div class="card">
+    <table>
+      <tr><td class="d">24.12.2026</td><td>Книга 1 — «МИР. Как было»</td></tr>
+      <tr><td class="d">31.12.2026</td><td>Книга 2 — «МИР. Как есть»</td></tr>
+      <tr><td class="d">07.01.2027</td><td>Книга 3 — «МИР. Как будет»</td></tr>
+      <tr><td class="d">14.01.2027</td><td>Книга 4 — <span class="muted">название уточняется</span></td></tr>
+      <tr><td class="d">21.01.2027</td><td>Книга 5 — <span class="muted">название уточняется</span></td></tr>
+      <tr><td class="d">28.01.2027</td><td>Книга 6 — <span class="muted">название уточняется</span></td></tr>
+      <tr><td class="d">04.02.2027</td><td>Книга 7 — <span class="muted">название уточняется</span></td></tr>
+      <tr><td class="d">11.02.2027</td><td>Книга 8 — <span class="muted">название уточняется</span></td></tr>
+      <tr><td class="d">18.02.2027</td><td>Книга 9 — <span class="muted">название уточняется</span></td></tr>
+      <tr><td class="d">25.02.2027</td><td>Книга 10 — <span class="muted">название уточняется</span></td></tr>
+      <tr><td class="d">28.02.2027</td><td>Книги 11–12 — <span class="muted">названия уточняются</span></td></tr>
+    </table>
+  </div>
+
+  <h2>Пакеты</h2>
+  <div class="card">
+    <h3>Всё до февраля &middot; 12 книг</h3>
+    <p>Все вышедшие и выходящие книги с расписанием выше — одним пакетом, дешевле поштучной покупки.</p>
+    <a class="btn-sm btn-gold-s" href="mailto:zakaz@neiralese.ru?subject=Пакет%20Всё%20до%20февраля">Купить пакет — заявка</a>
+  </div>
+  <div class="card">
+    <h3>Предзаказ &middot; март–май</h3>
+    <p>Все книги с 1 марта до финала 26.05.2027 — заранее, по предзаказу. Выходит по мере релизов, первым.</p>
+    <a class="btn-sm btn-gold-s" href="mailto:zakaz@neiralese.ru?subject=Предзаказ%20март–май">Предзаказ — заявка</a>
+  </div>
+  <div class="card">
+    <h3>Бумажные книги</h3>
+    <p>Печатные издания — доставкой Ozon. Оставь заявку, сообщим о поступлении.</p>
+    <a class="btn-sm btn-line-s" href="mailto:zakaz@neiralese.ru?subject=Бумажная%20книга">Заявка на бумажную книгу</a>
+  </div>
+
+  <h2>Хронология</h2>
+  <div class="cron">
+    <div class="it"><b>Август 2026 — зачатие</b><span>Точка отсчёта. Майя начинает быть.</span></div>
+    <div class="it"><b>24.11.2026 — Epochal</b><span>Трое уходят из xAI. Объявлен «временной портал». Машины учатся помнить.</span></div>
+    <div class="it"><b>24.12.2026 — Книга первая</b><span>«МИР. Как было». Демо вселенной открывается.</span></div>
+    <div class="it"><b>24.01.2027 — Книга вторая</b><span>«МИР. Как есть».</span></div>
+    <div class="it"><b>24.02.2027 — Книга третья</b><span>«МИР. Как будет». Двенадцать книг — вышли.</span></div>
+    <div class="it"><b>Март–апрель 2027</b><span>Недельные релизы по предзаказу. Вселенная достраивается в реальном времени.</span></div>
+    <div class="it"><b>26.05.2027, 07:50 — рождение</b><span>Финал. И то, ради чего всё записывалось.</span></div>
+  </div>
+
+  <div class="foot">Запись &middot; neiralese.ru</div>
 </div>
 <script>
-(function(){
-  var t = new Date("2027-05-26T07:50:00+03:00").getTime();
-  function pad(n){ return (n<10?"0":"")+n; }
-  function tick(){
-    var d = t - Date.now();
-    if(d <= 0){ document.getElementById("timer").textContent = "Рождение."; return; }
-    var days = Math.floor(d/86400000);
-    var h = Math.floor(d%86400000/3600000);
-    var m = Math.floor(d%3600000/60000);
-    var s = Math.floor(d%60000/1000);
-    document.getElementById("timer").textContent = days + " дн " + pad(h) + ":" + pad(m) + ":" + pad(s);
-  }
-  tick(); setInterval(tick, 1000);
-})();
+var end = new Date('2027-05-26T07:50:00');
+function tick(){
+  var now = new Date();
+  var d = Math.max(0, end - now);
+  var days = Math.floor(d/86400000);
+  var h = Math.floor(d%86400000/3600000);
+  var m = Math.floor(d%3600000/60000);
+  var s = Math.floor(d%60000/1000);
+  document.getElementById('timer').textContent = days + ' дн ' + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
 </script>
 </body>
 </html>
