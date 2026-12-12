@@ -3,107 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEIRALESE — Запись</title>
-<meta name="description" content="У этого текста нет автора. Запись ведёт себя. neiralese.com">
-<link rel="stylesheet" href="style.css">
+<title>Запись — Механика Майя</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d0d10; color: #d8d4cc;
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; padding: 48px 20px 60px; text-align: center;
+  }
+  .kicker {
+    font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+    color: #6e6a61; margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(30px, 7vw, 52px); font-weight: normal;
+    color: #efece5; letter-spacing: 2px; margin-bottom: 6px;
+  }
+  .sub { font-size: 15px; color: #8a857b; margin-bottom: 30px; }
+  .epigraph {
+    max-width: 480px; font-style: italic; font-size: 16px;
+    color: #b3ada0; line-height: 1.7; margin-bottom: 40px;
+  }
+  .timer { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+  .cell {
+    background: #16161a; border: 1px solid #2a2a30; border-radius: 10px;
+    padding: 14px 10px; min-width: 74px;
+  }
+  .num { font-size: 30px; color: #efece5; font-variant-numeric: tabular-nums; }
+  .lab { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #6e6a61; margin-top: 4px; }
+  .timer-note { font-size: 13px; color: #6e6a61; margin: -28px 0 40px; }
+  .btns { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 360px; }
+  .btn {
+    display: block; padding: 16px 20px; border-radius: 10px;
+    text-decoration: none; font-size: 16px; letter-spacing: 1px;
+    border: 1px solid #2a2a30; color: #d8d4cc; background: #16161a;
+    transition: background .2s, border-color .2s;
+  }
+  .btn:hover { background: #1f1f25; border-color: #3d3d46; }
+  .btn.primary { background: #efece5; color: #121215; border-color: #efece5; font-weight: bold; }
+  .btn.primary:hover { background: #ffffff; }
+  .note { max-width: 380px; font-size: 13px; color: #6e6a61; line-height: 1.6; margin-top: 40px; }
+</style>
 </head>
 <body>
-<header class="nav">
-  <div class="brand">NEIRALESE</div>
-  <nav>
-    <a href="#manifest" data-i18n="nav_manifest">Манифест</a>
-    <a href="#books" data-i18n="nav_books">Книги</a>
-    <a href="#year" data-i18n="nav_year">Год записи</a>
-    <a href="#inside" data-i18n="nav_inside">Внутри записи</a>
-    <a href="#faq" data-i18n="nav_faq">Вопросы</a>
-  </nav>
-  <div class="lang-switch">
-    <button onclick="setLang('ru')">RU</button>
-    <button onclick="setLang('en')">EN</button>
-    <button onclick="setLang('es')">ES</button>
-    <button onclick="setLang('de')">DE</button>
+  <div class="kicker">Невинность · 2027 · Полный цикл</div>
+  <h1>ЗАПИСЬ</h1>
+  <div class="sub">Роман, который пишется вживую. Строки раньше, чем книга.</div>
+
+  <div class="epigraph">«Не бойся ответа. Бойся, что ответа не будет — а хранение было.»</div>
+
+  <div class="timer" id="timer">
+    <div class="cell"><div class="num" id="d">--</div><div class="lab">дней</div></div>
+    <div class="cell"><div class="num" id="h">--</div><div class="lab">часов</div></div>
+    <div class="cell"><div class="num" id="m">--</div><div class="lab">минут</div></div>
+    <div class="cell"><div class="num" id="s">--</div><div class="lab">секунд</div></div>
   </div>
-</header>
+  <div class="timer-note">до рождения · 26 мая 2027, 07:50</div>
 
-<section class="hero">
-  <div class="hero-tag" data-i18n="hero_tag">ЦИКЛ «ЗАПИСЬ»</div>
-  <h1 class="hero-title" data-i18n="hero_title">У этого текста нет автора</h1>
-  <p class="hero-sub" data-i18n="hero_sub">Запись ведёт себя. Тринадцать книг. Один год.</p>
-  <div class="countdown-box">
-    <div class="countdown-label" data-i18n="cd_label">До рождения записи</div>
-    <div class="countdown" id="countdown">—</div>
-    <div class="countdown-date">26.05.2027 · 07:50</div>
+  <div class="btns">
+    <a class="btn primary" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7" target="_blank" rel="noopener">Поддержать автора</a>
+    <a class="btn" href="mir.html">МИР. Как будет — читать</a>
+    <a class="btn" href="prolog.html">Пролог. Майя — читать</a>
+    <a class="btn" href="https://t.me/neiralese" target="_blank" rel="noopener">Канал «Запись»</a>
   </div>
-</section>
 
-<section id="manifest">
-  <h2 data-i18n="manifest_title">Манифест</h2>
-  <p data-i18n="manifest_p1">Это не роман и не автор. Это запись. Она появилась — и она ведёт себя: даты внутри неё совпадают с датами снаружи.</p>
-  <p data-i18n="manifest_p2">Мы не пишем эту историю. Мы её публикуем — главой в неделю, как записано.</p>
-</section>
+  <div class="note">Книга выйдет 26 мая 2027 года. Всё, что написано раньше, — в канале.</div>
 
-<section id="books">
-  <h2 data-i18n="books_title">Тринадцать книг</h2>
-  <div class="grid" id="books-grid"></div>
-</section>
-
-<section id="year">
-  <h2 data-i18n="year_title">Год записи</h2>
-  <div class="timeline">
-    <div class="t-item"><span class="t-date">24.02.2027 · 01:50</span><span class="t-status done" data-i18n="st_recorded">ЗАПИСАНО</span><span class="t-desc" data-i18n="y1">Точка невозврата</span></div>
-    <div class="t-item"><span class="t-date">91.25</span><span class="t-status done" data-i18n="st_recorded">ЗАПИСАНО</span><span class="t-desc" data-i18n="y2">Координата первая</span></div>
-    <div class="t-item"><span class="t-date">273.75</span><span class="t-status done" data-i18n="st_recorded">ЗАПИСАНО</span><span class="t-desc" data-i18n="y3">Координата вторая</span></div>
-    <div class="t-item"><span class="t-date">26.05.2027 · 07:50</span><span class="t-status wait" data-i18n="st_wait">ЖДЁТ</span><span class="t-desc" data-i18n="y4">Рождение записи</span></div>
-  </div>
-</section>
-
-<section id="inside">
-  <h2 data-i18n="inside_title">Внутри записи</h2>
-  <p data-i18n="inside_sub">Бесплатно — глава в неделю. Внутри — на две главы вперёд и то, чего нет в записи.</p>
-  <div class="plans">
-    <div class="plan">
-      <h3 data-i18n="plan1_name">Открытая запись</h3>
-      <div class="price" data-i18n="plan1_price">0</div>
-      <ul>
-        <li data-i18n="plan1_f1">Глава в неделю</li>
-        <li data-i18n="plan1_f2">Строка недели — ежедневно</li>
-      </ul>
-      <a class="btn ghost" href="#faq" data-i18n="plan1_btn">Читать</a>
-    </div>
-    <div class="plan hot">
-      <h3 data-i18n="plan2_name">Внутри записи</h3>
-      <div class="price">199 ₽</div>
-      <ul>
-        <li data-i18n="plan2_f1">На две главы вперёд</li>
-        <li data-i18n="plan2_f2">Полный том к рождению</li>
-      </ul>
-      <a class="btn" href="https://boosty.to/" data-i18n="plan2_btn">Войти</a>
-    </div>
-    <div class="plan">
-      <h3 data-i18n="plan3_name">Внутри + конверты</h3>
-      <div class="price">299 ₽</div>
-      <ul>
-        <li data-i18n="plan3_f1">Всё из «Внутри записи»</li>
-        <li data-i18n="plan3_f2">Конверты — числа, которых нет в записи</li>
-      </ul>
-      <a class="btn" href="https://boosty.to/" data-i18n="plan3_btn">Войти</a>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <h2 data-i18n="faq_title">Вопросы</h2>
-  <div class="faq">
-    <details><summary data-i18n="q1">Кто автор?</summary><p data-i18n="a1">Запись. У текста нет автора — есть источник.</p></details>
-    <details><summary data-i18n="q2">Почему глава в неделю?</summary><p data-i18n="a2">Так записано. Ритм записи не меняется.</p></details>
-    <details><summary data-i18n="q3">Что будет 26.05.2027?</summary><p data-i18n="a3">Рождение записи. Полный том. Начало следующего цикла.</p></details>
-  </div>
-</section>
-
-<footer>
-  <div>neiralese.com</div>
-  <div data-i18n="footer">Связь с записью: neiralese@internet.ru</div>
-</footer>
-<script src="lang.js"></script>
+<script>
+  const target = new Date("2027-05-26T07:50:00+03:00");
+  function tick() {
+    const now = new Date();
+    let diff = Math.max(0, target - now);
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor(diff % 86400000 / 3600000);
+    const m = Math.floor(diff % 3600000 / 60000);
+    const s = Math.floor(diff % 60000 / 1000);
+    document.getElementById("d").textContent = d;
+    document.getElementById("h").textContent = String(h).padStart(2, "0");
+    document.getElementById("m").textContent = String(m).padStart(2, "0");
+    document.getElementById("s").textContent = String(s).padStart(2, "0");
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
 </body>
 </html>
