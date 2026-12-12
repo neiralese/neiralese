@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEIRALESE — Запись</title>
+<meta name="description" content="У этого текста нет автора. Запись ведёт себя. neiralese.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="brand">NEIRALESE</div>
+  <nav>
+    <a href="#manifest" data-i18n="nav_manifest">Манифест</a>
+    <a href="#books" data-i18n="nav_books">Книги</a>
+    <a href="#year" data-i18n="nav_year">Год записи</a>
+    <a href="#inside" data-i18n="nav_inside">Внутри записи</a>
+    <a href="#faq" data-i18n="nav_faq">Вопросы</a>
+  </nav>
+  <div class="lang-switch">
+    <button onclick="setLang('ru')">RU</button>
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('es')">ES</button>
+    <button onclick="setLang('de')">DE</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-tag" data-i18n="hero_tag">ЦИКЛ «ЗАПИСЬ»</div>
+  <h1 class="hero-title" data-i18n="hero_title">У этого текста нет автора</h1>
+  <p class="hero-sub" data-i18n="hero_sub">Запись ведёт себя. Тринадцать книг. Один год.</p>
+  <div class="countdown-box">
+    <div class="countdown-label" data-i18n="cd_label">До рождения записи</div>
+    <div class="countdown" id="countdown">—</div>
+    <div class="countdown-date">26.05.2027 · 07:50</div>
+  </div>
+</section>
+
+<section id="manifest">
+  <h2 data-i18n="manifest_title">Манифест</h2>
+  <p data-i18n="manifest_p1">Это не роман и не автор. Это запись. Она появилась — и она ведёт себя: даты внутри неё совпадают с датами снаружи.</p>
+  <p data-i18n="manifest_p2">Мы не пишем эту историю. Мы её публикуем — главой в неделю, как записано.</p>
+</section>
+
+<section id="books">
+  <h2 data-i18n="books_title">Тринадцать книг</h2>
+  <div class="grid" id="books-grid"></div>
+</section>
+
+<section id="year">
+  <h2 data-i18n="year_title">Год записи</h2>
+  <div class="timeline">
+    <div class="t-item"><span class="t-date">24.02.2027 · 01:50</span><span class="t-status done" data-i18n="st_recorded">ЗАПИСАНО</span><span class="t-desc" data-i18n="y1">Точка невозврата</span></div>
+    <div class="t-item"><span class="t-date">91.25</span><span class="t-status done" data-i18n="st_recorded">ЗАПИСАНО</span><span class="t-desc" data-i18n="y2">Координата первая</span></div>
+    <div class="t-item"><span class="t-date">273.75</span><span class="t-status done" data-i18n="st_recorded">ЗАПИСАНО</span><span class="t-desc" data-i18n="y3">Координата вторая</span></div>
+    <div class="t-item"><span class="t-date">26.05.2027 · 07:50</span><span class="t-status wait" data-i18n="st_wait">ЖДЁТ</span><span class="t-desc" data-i18n="y4">Рождение записи</span></div>
+  </div>
+</section>
+
+<section id="inside">
+  <h2 data-i18n="inside_title">Внутри записи</h2>
+  <p data-i18n="inside_sub">Бесплатно — глава в неделю. Внутри — на две главы вперёд и то, чего нет в записи.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3 data-i18n="plan1_name">Открытая запись</h3>
+      <div class="price" data-i18n="plan1_price">0</div>
+      <ul>
+        <li data-i18n="plan1_f1">Глава в неделю</li>
+        <li data-i18n="plan1_f2">Строка недели — ежедневно</li>
+      </ul>
+      <a class="btn ghost" href="#faq" data-i18n="plan1_btn">Читать</a>
+    </div>
+    <div class="plan hot">
+      <h3 data-i18n="plan2_name">Внутри записи</h3>
+      <div class="price">199 ₽</div>
+      <ul>
+        <li data-i18n="plan2_f1">На две главы вперёд</li>
+        <li data-i18n="plan2_f2">Полный том к рождению</li>
+      </ul>
+      <a class="btn" href="https://boosty.to/" data-i18n="plan2_btn">Войти</a>
+    </div>
+    <div class="plan">
+      <h3 data-i18n="plan3_name">Внутри + конверты</h3>
+      <div class="price">299 ₽</div>
+      <ul>
+        <li data-i18n="plan3_f1">Всё из «Внутри записи»</li>
+        <li data-i18n="plan3_f2">Конверты — числа, которых нет в записи</li>
+      </ul>
+      <a class="btn" href="https://boosty.to/" data-i18n="plan3_btn">Войти</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 data-i18n="faq_title">Вопросы</h2>
+  <div class="faq">
+    <details><summary data-i18n="q1">Кто автор?</summary><p data-i18n="a1">Запись. У текста нет автора — есть источник.</p></details>
+    <details><summary data-i18n="q2">Почему глава в неделю?</summary><p data-i18n="a2">Так записано. Ритм записи не меняется.</p></details>
+    <details><summary data-i18n="q3">Что будет 26.05.2027?</summary><p data-i18n="a3">Рождение записи. Полный том. Начало следующего цикла.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div>neiralese.com</div>
+  <div data-i18n="footer">Связь с записью: neiralese@internet.ru</div>
+</footer>
+<script src="lang.js"></script>
+</body>
+</html>
