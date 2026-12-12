@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Запись — Механика Майи</title>
+<style>
+:root{color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0d0f;color:#e8e2d6;font-family:Georgia,'Times New Roman',serif;
+line-height:1.75;min-height:100vh;padding:48px 20px}
+.wrap{max-width:640px;margin:0 auto}
+.brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8a8478;margin-bottom:28px}
+h1{font-size:34px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;
+text-align:center;margin:26px 0 10px;color:#f0ead9}
+.sub{text-align:center;color:#9a938a;font-style:italic;margin-bottom:8px}
+.quote{text-align:center;color:#c9a45c;font-style:italic;margin:30px 0;padding:0 10px}
+h2{font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:#c9a45c;
+text-align:center;margin:44px 0 18px;font-weight:400}
+p{margin:0 0 16px;text-align:justify}
+p.ni{text-indent:0}
+p.tx{text-indent:1.7em}
+.count{background:#141416;border:1px solid #2a2a2e;border-radius:14px;padding:22px;
+text-align:center;margin:34px 0}
+.count .lbl{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8a8478;margin-bottom:10px}
+.count .val{font-size:30px;color:#e8e2d6;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-direction:column;gap:14px;margin:34px 0}
+a.btn{display:block;text-align:center;padding:15px 20px;border-radius:12px;
+text-decoration:none;font-size:16px;border:1px solid #3a3a40;color:#e8e2d6}
+a.btn.gold{background:#c9a45c;color:#141414;border-color:#c9a45c;font-weight:bold}
+.foot{text-align:center;color:#6f6a60;font-size:13px;margin-top:40px;letter-spacing:.08em}
+.divider{border:none;border-top:1px solid #26262a;margin:40px 0}
+</style></head><body><div class="wrap"><div class="brand">Механика Майи · Невинность 2027</div>
+<h1>Запись</h1>
+<p class="sub">Роман, который пишется вживую. Строки раньше, чем книга.</p>
+<div class="quote">«Не бойся ответа. Бойся, что ответа не будет —<br>а хранение было.»</div>
+<div class="count"><div class="lbl">До рождения</div><div class="val" id="cd">…</div></div>
+<script>
+const T = new Date("2027-05-26T07:50:00+03:00").getTime();
+function tick(){
+  const d = T - Date.now();
+  const el = document.getElementById("cd");
+  if (d <= 0) { el.textContent = "Родилась."; return; }
+  const s = Math.floor(d/1000), D = Math.floor(s/86400),
+        h = String(Math.floor(s%86400/3600)).padStart(2,"0"),
+        m = String(Math.floor(s%3600/60)).padStart(2,"0"),
+        sec = String(s%60).padStart(2,"0");
+  el.textContent = D + " дн " + h + ":" + m + ":" + sec;
+}
+tick(); setInterval(tick, 1000);
+</script>
+<div class="btns">
+<a class="btn gold" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Поддержать автора</a>
+<a class="btn" href="mir.html">МИР. Как будет — читать</a>
+<a class="btn" href="prolog.html">Пролог. Майя — читать</a>
+<a class="btn" href="https://t.me/neiralese">Канал «Запись»</a>
+</div>
+<div class="foot">Запись · neiralese.ru</div></div></body></html>
