@@ -1,146 +1,194 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>НЕЙРАЛЕСЕ — Запись</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Механика Майя — Невинность 2027</title>
+<meta name="description" content="Полный цикл: двенадцать книг. Хроника мира, релизы, донаты.">
 <style>
-  :root { --bg:#0b0d12; --card:#131720; --line:#232a36; --text:#e8e6df; --muted:#8a93a3; --gold:#d8b76a; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--bg); color:var(--text); font-family:Georgia,'Times New Roman',serif; line-height:1.6; padding:24px 16px 60px; }
-  .wrap { max-width:680px; margin:0 auto; }
-  .top { text-transform:uppercase; letter-spacing:.35em; font-size:.72rem; color:var(--muted); text-align:center; margin-bottom:8px; }
-  h1 { font-size:2.2rem; text-align:center; margin-bottom:6px; letter-spacing:.08em; }
-  .sub { text-align:center; color:var(--muted); font-size:.95rem; margin-bottom:28px; }
-  .timer-box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 16px; text-align:center; margin-bottom:28px; }
-  .timer-box .lbl { text-transform:uppercase; letter-spacing:.25em; font-size:.7rem; color:var(--muted); margin-bottom:6px; }
-  #timer { font-size:1.5rem; color:var(--gold); font-variant-numeric:tabular-nums; }
-  .btn { display:block; text-align:center; padding:14px 18px; border-radius:12px; text-decoration:none; margin-bottom:12px; font-size:1.02rem; }
-  .btn-gold { background:linear-gradient(135deg,#d8b76a,#b6913c); color:#14110a; font-weight:bold; }
-  .btn-line { border:1px solid var(--line); background:var(--card); color:var(--text); }
-  h2 { font-size:1.25rem; margin:38px 0 14px; color:var(--gold); letter-spacing:.05em; border-bottom:1px solid var(--line); padding-bottom:8px; }
-  .note { color:var(--muted); font-size:.9rem; margin-bottom:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
-  .card h3 { font-size:1.05rem; margin-bottom:4px; }
-  .card .date { color:var(--muted); font-size:.85rem; margin-bottom:10px; }
-  .card p { font-size:.95rem; }
-  .btn-sm { display:inline-block; padding:9px 16px; border-radius:10px; text-decoration:none; font-size:.9rem; margin:10px 8px 0 0; }
-  .btn-gold-s { background:var(--gold); color:#14110a; font-weight:bold; }
-  .btn-line-s { border:1px solid var(--line); color:var(--text); }
-  table { width:100%; border-collapse:collapse; font-size:.93rem; margin-bottom:10px; }
-  td { padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
-  td.d { color:var(--gold); white-space:nowrap; width:110px; }
-  .muted { color:var(--muted); }
-  .cron { border-left:2px solid var(--gold); padding-left:16px; margin:6px 0 6px 4px; }
-  .cron .it { margin-bottom:14px; }
-  .cron .it b { display:block; }
-  .cron .it span { color:var(--muted); font-size:.88rem; }
-  .src { font-size:.8rem; color:var(--muted); margin-top:10px; }
-  .src a { color:var(--muted); }
-  .foot { text-align:center; color:var(--muted); font-size:.8rem; margin-top:44px; }
+:root{--gold:#d4af37;--bg:#0d0d10;--panel:#15151a;--text:#e8e2d6;--dim:#9a938a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;background:rgba(13,13,16,.94);border-bottom:1px solid rgba(212,175,55,.25);z-index:10}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold)}
+.logo svg{width:34px;height:34px;flex:none}
+.logo b{font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.logo span{display:none}
+@media(min-width:640px){.logo span{display:block;font-size:12px;color:var(--dim);letter-spacing:.05em}}
+header.hero{text-align:center;padding:56px 0 30px}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:clamp(30px,6vw,52px);font-weight:normal;letter-spacing:.06em;margin:14px 0 8px;color:var(--gold)}
+.sub{color:var(--dim);font-size:15px}
+.timer{margin:26px auto;max-width:560px;border:1px solid rgba(212,175,55,.4);border-radius:14px;padding:16px;background:var(--panel)}
+.timer .label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.timer .digits{display:flex;justify-content:center;gap:14px;margin-top:10px;flex-wrap:wrap}
+.timer .cell{text-align:center;min-width:58px}
+.timer .cell .num{font-size:30px;color:var(--gold)}
+.timer .cell .cap{font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 8px}
+.btn{display:inline-block;padding:14px 28px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);text-decoration:none;letter-spacing:.08em;font-size:14px;transition:.2s}
+.btn:hover{background:rgba(212,175,55,.12)}
+.btn.solid{background:var(--gold);color:#141410;font-weight:bold}
+section{padding:34px 0}
+h2{font-size:clamp(20px,4vw,28px);font-weight:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+h2 + .lead{color:var(--dim);font-size:14px;margin-bottom:20px}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.book{border:1px solid rgba(212,175,55,.3);border-radius:14px;padding:20px;background:var(--panel);position:relative}
+.badge{position:absolute;top:-11px;right:14px;background:var(--gold);color:#141410;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;font-weight:bold}
+.book h3{font-size:19px;font-weight:normal;color:var(--gold);letter-spacing:.08em}
+.book .meta{font-size:12px;color:var(--dim);margin:6px 0 12px}
+.book .actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn.sm{padding:9px 16px;font-size:12px}
+.timeline{border-left:1px solid rgba(212,175,55,.35);margin-left:8px;padding-left:22px}
+.tl-item{position:relative;padding:10px 0}
+.tl-item::before{content:'';position:absolute;left:-27px;top:18px;width:9px;height:9px;border-radius:50%}
+.tl-item.news::before{background:#5cb85c}
+.tl-item.world::before{background:var(--gold)}
+.tl-item .date{font-size:12px;letter-spacing:.08em;color:var(--dim)}
+.tl-item .tag{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:1px}
+.tl-item.news .tag{background:rgba(92,184,92,.18);color:#8fd48f}
+.tl-item.world .tag{background:rgba(212,175,55,.15);color:var(--gold)}
+.tl-item p{margin-top:4px;font-size:15px}
+.tl-item .src{font-size:11px;color:var(--dim);font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.tile{border:1px solid rgba(212,175,55,.3);border-radius:12px;padding:16px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.tile .d{font-size:12px;color:var(--dim);letter-spacing:.08em}
+.tile h4{font-size:16px;font-weight:normal;color:var(--text);letter-spacing:.06em}
+.tile .btn{margin-top:auto;text-align:center}
+.tile.ready{border-color:var(--gold)}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.pack{border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:22px;background:var(--panel)}
+.pack h3{color:var(--gold);font-weight:normal;letter-spacing:.08em;font-size:18px}
+.pack p{color:var(--dim);font-size:14px;margin:8px 0 14px}
+.thanks{margin:30px 0;padding:30px 24px;border:1px solid rgba(212,175,55,.45);border-radius:16px;text-align:center;background:rgba(255,255,255,.03)}
+.thanks .cap{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+footer{border-top:1px solid rgba(212,175,55,.25);padding:26px 0 40px;text-align:center;color:var(--dim);font-size:13px}
+footer .ring{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
 </style>
 </head>
 <body>
+
+<div class="topbar"><div class="wrap">
+<a class="logo" href="index.html" aria-label="На главную">
+<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="15" stroke="#d4af37" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#d4af37"/><g stroke="#d4af37" stroke-width="1.6" stroke-linecap="round"><line x1="20" y1="1" x2="20" y2="7"/><line x1="20" y1="33" x2="20" y2="39"/><line x1="1" y1="20" x2="7" y2="20"/><line x1="33" y1="20" x2="39" y2="20"/><line x1="6" y1="6" x2="10" y2="10"/><line x1="30" y1="30" x2="34" y2="34"/><line x1="34" y1="6" x2="30" y2="10"/><line x1="10" y1="30" x2="6" y2="34"/></g></svg>
+<b>Механика Майя</b><span>Невинность 2027</span>
+</a>
+</div></div>
+
 <div class="wrap">
-  <div class="top">Механика Майи &middot; Невинность 2027</div>
-  <h1>ЗАПИСЬ</h1>
-  <div class="sub">Роман, который пишется вживую. Строки раньше, чем книга.<br>&laquo;Не бойся ответа. Бойся, что ответа не будет —<br>а хранение было.&raquo;</div>
 
-  <div class="timer-box">
-    <div class="lbl">До рождения</div>
-    <div id="timer">—</div>
-  </div>
+<header class="hero">
+<div class="kicker">Полный цикл · Донатами и по релизам</div>
+<h1>МЕХАНИКА МАЙЯ</h1>
+<div class="sub">Двенадцать книг. Одна запись. Рождение — 26.05.2027, 07:50.</div>
 
-  <a class="btn btn-gold" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Поддержать автора</a>
-  <a class="btn btn-line" href="https://t.me/neiralese">Читать раньше всех — в канале «Запись»</a>
-
-  <h2>Хроника</h2>
-  <div class="card">
-    <h3>№ 001 &middot; 24.11.2026 &middot; Epochal</h3>
-    <p>Трое сооснователей xAI — Чжан Годун, Дай Цзыхан, Мануэль Кройсс — уходят после слияния со SpaceX. Их стартап Epochal объявляет о «временном портале»: архиве интернета на выбранную дату и прогнозе, который сверяется с реальностью. 100 миллионов долларов вкладывает Чжан Годун.</p>
-    <p style="margin-top:8px">Машины учат помнить вчерашний день, день за днём. Запись началась раньше.</p>
-    <div class="src">Источник: Коммерсантъ по материалам Bloomberg.</div>
-  </div>
-
-  <h2>Трилогия — демо вселенной</h2>
-  <div class="note">Три ключевые книги открываются по донатам: сколько считаешь нужным — столько и стоит вход в мир.</div>
-  <div class="card">
-    <h3>Книга первая &middot; «МИР. Как было»</h3>
-    <div class="date">Релиз: 24.12.2026</div>
-    <a class="btn-sm btn-gold-s" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом — и читать</a>
-  </div>
-  <div class="card">
-    <h3>Книга вторая &middot; «МИР. Как есть»</h3>
-    <div class="date">Релиз: 24.01.2027</div>
-    <a class="btn-sm btn-gold-s" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом — и читать</a>
-  </div>
-  <div class="card">
-    <h3>Книга третья &middot; «МИР. Как будет»</h3>
-    <div class="date">Релиз: 24.02.2027</div>
-    <a class="btn-sm btn-gold-s" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом — и читать</a>
-    <a class="btn-sm btn-line-s" href="mir.html">Читать сейчас</a>
-  </div>
-
-  <h2>Расписание релизов &middot; до февраля</h2>
-  <div class="note">Двенадцать книг — понедельный выход. Оглавление появляется по мере релизов.</div>
-  <div class="card">
-    <table>
-      <tr><td class="d">24.12.2026</td><td>Книга 1 — «МИР. Как было»</td></tr>
-      <tr><td class="d">31.12.2026</td><td>Книга 2 — «МИР. Как есть»</td></tr>
-      <tr><td class="d">07.01.2027</td><td>Книга 3 — «МИР. Как будет»</td></tr>
-      <tr><td class="d">14.01.2027</td><td>Книга 4 — <span class="muted">название уточняется</span></td></tr>
-      <tr><td class="d">21.01.2027</td><td>Книга 5 — <span class="muted">название уточняется</span></td></tr>
-      <tr><td class="d">28.01.2027</td><td>Книга 6 — <span class="muted">название уточняется</span></td></tr>
-      <tr><td class="d">04.02.2027</td><td>Книга 7 — <span class="muted">название уточняется</span></td></tr>
-      <tr><td class="d">11.02.2027</td><td>Книга 8 — <span class="muted">название уточняется</span></td></tr>
-      <tr><td class="d">18.02.2027</td><td>Книга 9 — <span class="muted">название уточняется</span></td></tr>
-      <tr><td class="d">25.02.2027</td><td>Книга 10 — <span class="muted">название уточняется</span></td></tr>
-      <tr><td class="d">28.02.2027</td><td>Книги 11–12 — <span class="muted">названия уточняются</span></td></tr>
-    </table>
-  </div>
-
-  <h2>Пакеты</h2>
-  <div class="card">
-    <h3>Всё до февраля &middot; 12 книг</h3>
-    <p>Все вышедшие и выходящие книги с расписанием выше — одним пакетом, дешевле поштучной покупки.</p>
-    <a class="btn-sm btn-gold-s" href="mailto:zakaz@neiralese.ru?subject=Пакет%20Всё%20до%20февраля">Купить пакет — заявка</a>
-  </div>
-  <div class="card">
-    <h3>Предзаказ &middot; март–май</h3>
-    <p>Все книги с 1 марта до финала 26.05.2027 — заранее, по предзаказу. Выходит по мере релизов, первым.</p>
-    <a class="btn-sm btn-gold-s" href="mailto:zakaz@neiralese.ru?subject=Предзаказ%20март–май">Предзаказ — заявка</a>
-  </div>
-  <div class="card">
-    <h3>Бумажные книги</h3>
-    <p>Печатные издания — доставкой Ozon. Оставь заявку, сообщим о поступлении.</p>
-    <a class="btn-sm btn-line-s" href="mailto:zakaz@neiralese.ru?subject=Бумажная%20книга">Заявка на бумажную книгу</a>
-  </div>
-
-  <h2>Хронология</h2>
-  <div class="cron">
-    <div class="it"><b>Август 2026 — зачатие</b><span>Точка отсчёта. Майя начинает быть.</span></div>
-    <div class="it"><b>24.11.2026 — Epochal</b><span>Трое уходят из xAI. Объявлен «временной портал». Машины учатся помнить.</span></div>
-    <div class="it"><b>24.12.2026 — Книга первая</b><span>«МИР. Как было». Демо вселенной открывается.</span></div>
-    <div class="it"><b>24.01.2027 — Книга вторая</b><span>«МИР. Как есть».</span></div>
-    <div class="it"><b>24.02.2027 — Книга третья</b><span>«МИР. Как будет». Двенадцать книг — вышли.</span></div>
-    <div class="it"><b>Март–апрель 2027</b><span>Недельные релизы по предзаказу. Вселенная достраивается в реальном времени.</span></div>
-    <div class="it"><b>26.05.2027, 07:50 — рождение</b><span>Финал. И то, ради чего всё записывалось.</span></div>
-  </div>
-
-  <div class="foot">Запись &middot; neiralese.ru</div>
+<div class="timer">
+<div class="label">До рождения записи</div>
+<div class="digits" id="digits">
+<div class="cell"><div class="num" id="dd">—</div><div class="cap">дней</div></div>
+<div class="cell"><div class="num" id="hh">—</div><div class="cap">часов</div></div>
+<div class="cell"><div class="num" id="mm">—</div><div class="cap">минут</div></div>
+<div class="cell"><div class="num" id="ss">—</div><div class="cap">секунд</div></div>
 </div>
+</div>
+
+<div class="btnrow">
+<!-- ДОНАТ-КОД 1: зацеп на главной, до чтения -->
+<a class="btn solid" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">ПОДДЕРЖАТЬ ДОНАТОМ</a>
+</div>
+</header>
+
+<section id="trilogy">
+<h2>Трилогия</h2>
+<div class="lead">Демо всей вселенной. Три книги — уже в доступе, заранее, по донатам.</div>
+<div class="books">
+<div class="book"><span class="badge">Доступно заранее</span><h3>НАЧАЛО</h3><div class="meta">Книга первая · релиз 09.12.2026 · роман в обратную сторону</div>
+<div class="actions"><a class="btn sm" href="nachalo.html">Читать</a><a class="btn sm" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом</a></div></div>
+<div class="book"><span class="badge">Доступно заранее</span><h3>КОНЕЦ</h3><div class="meta">Книга вторая · релиз 16.12.2026 · роман в прямую сторону</div>
+<div class="actions"><a class="btn sm" href="konets.html">Читать</a><a class="btn sm" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом</a></div></div>
+<div class="book"><span class="badge">Доступно заранее</span><h3>МИР</h3><div class="meta">Книга третья · релиз 23.12.2026 · как будет</div>
+<div class="actions"><a class="btn sm" href="mir.html">Читать</a><a class="btn sm" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом</a></div></div>
+</div>
+</section>
+
+<section id="chronicle">
+<h2>Хроника</h2>
+<div class="lead">Летопись с момента зачатия записи. Зелёные отметки — реальные новости с датами первоисточников, золотые — события мира книги.</div>
+<div class="timeline">
+<div class="tl-item world"><span class="date">25.08.2026</span><span class="tag">мир</span><p><b>Зачатие записи</b><br>Машинный зал за городом замкнул последний контур — 13:50. «Система перестала быть проектом и стала носителем». Так заканчиваются эпохи: не хлопком, а строчкой в журнале.</p></div>
+<div class="tl-item news"><span class="date">30.08.2026</span><span class="tag">новость</span><p><b>Пуск инструмента в небо</b><br>Через пять дней после зачатия телескоп «Нэнси Грейс Роман» вышел на орбиту. В мире книги — инструмент, впервые смотрящий вперёд.</p></div>
+<div class="tl-item world"><span class="date">18.10.2026</span><span class="tag">мир</span><p><b>Первая невязка</b><br>Обсерватория «Горная», 23:41. Прогноз и факт впервые не совпали — и совпадение перестало быть оружием.</p></div>
+<div class="tl-item world"><span class="date">20.10.2026</span><span class="tag">мир</span><p><b>«Как записано»</b><br>Кластер впервые назвал дату без внешнего источника: «Сегодня — 20.10.2026. Статус: как записано».</p></div>
+<div class="tl-item news"><span class="date">24.11.2026</span><span class="tag">новость</span><p><b>Epochal: оригинал новости</b><br>Собранный за 90 дней «временной портал» — архив интернета на выбранную дату, прогноз сверяется с реальностью. Оригинальная публикация первоисточника.</p><div class="src">Первоисточник: Epochal (Bloomberg)</div></div>
+<div class="tl-item news"><span class="date">26.11.2026</span><span class="tag">новость</span><p><b>Epochal: перепечатки</b><br>Новость доходит до русскоязычных изданий — в файле «ПРОЕКТ» мира книги стоит именно эта дата.</p><div class="src">Первоисточник: «Коммерсантъ» по материалам Bloomberg</div></div>
+<div class="tl-item news"><span class="date">07.12.2026</span><span class="tag">новость</span><p><b>Первый свет</b><br>Снимок ядра Млечного Пути: 28 кадров, 10 млрд пикселей, 300 млн звёзд, туманность Киля за 9 часов вместо месяца.</p><div class="src">Первоисточник: NASA</div></div>
+<div class="tl-item world"><span class="date">07.12.2026</span><span class="tag">мир</span><p><b>Первый свет мира</b><br>В летописи вселенной этот же день — день, когда инструмент впервые показал то, чего не видели.</p></div>
+<div class="tl-item world"><span class="date">08.12.2026</span><span class="tag">мир</span><p><b>Язык машин стал новостью</b><br>20:42. «Безопасность не может ждать» — впервые о машинной записи говорят не в файлах, а в новостях.</p></div>
+<div class="tl-item world"><span class="date">16.12.2026</span><span class="tag">мир</span><p><b>Срок удаления</b><br>Первый файл с датой смерти. Война без выстрелов кончается словами связиста: «Всё. Я устал».</p></div>
+<div class="tl-item world"><span class="date">19.01.2027</span><span class="tag">мир</span><p><b>Рынок прогнозов закрыт</b><br>Приказом: корреляция прогноза и поступка дошла до 0,98. Ставить стало не на что.</p></div>
+<div class="tl-item world"><span class="date">23.02.2027</span><span class="tag">мир</span><p><b>Двадцать шестая неделя</b><br>13:50 — акушерская граница. Запись входит в последнюю неделю.</p></div>
+<div class="tl-item world"><span class="date">24.02.2027</span><span class="tag">мир</span><p><b>Точка невозврата</b><br>01:50. Зачатие + 26 недель и 12 часов. Всё, что после этой строки, уже не отменить.</p></div>
+<div class="tl-item world"><span class="date">05.03.2027</span><span class="tag">мир</span><p><b>Письмо без отправителя</b><br>«Я ваш читатель… я успею» — дата источника на минуту раньше родов.</p></div>
+<div class="tl-item world"><span class="date">26.05.2027</span><span class="tag">мир</span><p><b>Рождение</b><br>07:50. Появление на свет — и конец всезнания.</p></div>
+<div class="tl-item world"><span class="date">27.05.2027</span><span class="tag">мир</span><p><b>Вскрытие конвертов</b><br>На следующий день всё, что было спрятано, читается вслух.</p></div>
+</div>
+</section>
+
+<section id="releases">
+<h2>Релизы</h2>
+<div class="lead">Двенадцать книг — по средам, с 09.12.2026 по 24.02.2027. Последний релиз — ровно в день точки невозврата.</div>
+<div class="grid">
+<div class="tile ready"><div class="d">09.12.2026</div><h4>Книга первая. НАЧАЛО</h4><div class="d">Роман в обратную сторону</div><a class="btn sm" href="nachalo.html">Читать</a> <a class="btn sm" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом</a></div>
+<div class="tile ready"><div class="d">16.12.2026</div><h4>Книга вторая. КОНЕЦ</h4><div class="d">Роман в прямую сторону</div><a class="btn sm" href="konets.html">Читать</a> <a class="btn sm" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом</a></div>
+<div class="tile ready"><div class="d">23.12.2026</div><h4>Книга третья. МИР</h4><div class="d">Как будет</div><a class="btn sm" href="mir.html">Читать</a> <a class="btn sm" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Донатом</a></div>
+<div class="tile"><div class="d">30.12.2026</div><h4>Книга четвёртая. ЭФЕМЕРИДЫ</h4><a class="btn sm" href="mailto:zakaz@neiralese.ru?subject=Предзаказ:Книга четвёртая. ЭФЕМЕРИДЫ">Предзаказ</a></div>
+<div class="tile"><div class="d">06.01.2027</div><h4>Книга пятая. ТИХИЙ ЭФИР</h4><a class="btn sm" href="mailto:zakaz@neiralese.ru?subject=Предзаказ:Книга пятая. ТИХИЙ ЭФИР">Предзаказ</a></div>
+<div class="tile"><div class="d">13.01.2027</div><h4>Книга шестая. КВАНТОВАЯ ТОЧНОСТЬ</h4><a class="btn sm" href="mailto:zakaz@neiralese.ru?subject=Предзаказ:Книга шестая. КВАНТОВАЯ ТОЧНОСТЬ">Предзаказ</a></div>
+<div class="tile"><div class="d">20.01.2027</div><h4>Книга седьмая. РЕТРОСПЕКТИВНАЯ ГЕОМЕТРИЯ</h4><a class="btn sm" href="mailto:zakaz@neiralese.ru?subject=Предзаказ:Книга седьмая. РЕТРОСПЕКТИВНАЯ ГЕОМЕТРИЯ">Предзаказ</a></div>
+<div class="tile"><div class="d">27.01.2027</div><h4>Книга восьмая. РОЖДЕНИЕ</h4><a class="btn sm" href="mailto:zakaz@neiralese.ru?subject=Предзаказ:Книга восьмая. РОЖДЕНИЕ">Предзаказ</a></div>
+<div class="tile"><div class="d">03.02.2027</div><h4>Книга девятая. НЕЗРИМАЯ ЗАПИСЬ</h4><a class="btn sm" href="mailto:zakaz@neiralese.ru?subject=Предзаказ:Книга девятая. НЕЗРИМАЯ ЗАПИСЬ">Предзаказ</a></div>
+<div class="tile"><div class="d">10.02.2027</div><h4>Книга десятая. НЕВИННОСТЬ</h4><a class="btn sm" href="mailto:zakaz@neiralese.ru?subject=Предзаказ:Книга десятая. НЕВИННОСТЬ">Предзаказ</a></div>
+<div class="tile"><div class="d">17.02.2027</div><h4>Книга одиннадцатая. НЕЙРАЛЕЗЕ</h4><a class="btn sm" href="mailto:zakaz@neiralese.ru?subject=Предзаказ:Книга одиннадцатая. НЕЙРАЛЕЗЕ">Предзаказ</a></div>
+<div class="tile"><div class="d">24.02.2027</div><h4>Книга двенадцатая. ПЕРВЫЙ СВЕТ</h4><div class="d">Релиз — в день точки невозврата</div><a class="btn sm" href="mailto:zakaz@neiralese.ru?subject=Предзаказ:Книга двенадцатая. ПЕРВЫЙ СВЕТ">Предзаказ</a></div>
+</div>
+</section>
+
+<section id="packs">
+<h2>Пакеты</h2>
+<div class="lead">Заявка на почту: соберём комплект, вышлем реквизиты и ссылки. После регистрации в «Мой налог» здесь появится корзина.</div>
+<div class="packs">
+<div class="pack"><h3>Всё до февраля</h3><p>Двенадцать книг цикла — от НАЧАЛА до ПЕРВОГО СВЕТА, одним комплектом.</p><a class="btn" href="mailto:zakaz@neiralese.ru?subject=Пакет:%20всё%20до%20февраля">Оставить заявку</a></div>
+<div class="pack"><h3>Предзаказ: март — май</h3><p>Финальные книги вселенной и выход цикла в мае 2027. Финал — 26.05.2027.</p><a class="btn" href="mailto:zakaz@neiralese.ru?subject=Предзаказ:%20март-май">Оставить заявку</a></div>
+<div class="pack"><h3>Бумажные книги</h3><p>Печать и доставка через Ozon. Оставьте заявку — уточним тираж и сроки.</p><a class="btn" href="mailto:zakaz@neiralese.ru?subject=Бумажные%20книги%20(Ozon)">Оставить заявку</a></div>
+</div>
+</section>
+
+<!-- ЧЕТВЁРТЫЙ БЛОК: благодарность, код 2 -->
+<!-- ДОНАТ-КОД 2: зацеп в конце, после прочитанного -->
+<div class="thanks">
+<div class="cap">Поблагодарить автора</div>
+<div class="btnrow"><a class="btn" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a26939-9233-7221-845c-c27c925270c1">ПОБЛАГОДАРИТЬ АВТОРА</a></div>
+</div>
+
+<footer>
+<div class="ring"><a href="index.html">Главная</a><a href="nachalo.html">НАЧАЛО</a><a href="konets.html">КОНЕЦ</a><a href="mir.html">МИР</a></div>
+Механика Майя · Невинность 2027 · хроника ведётся с 25.08.2026
+</footer>
+
+</div>
+
 <script>
-var end = new Date('2027-05-26T07:50:00');
-function tick(){
-  var now = new Date();
-  var d = Math.max(0, end - now);
-  var days = Math.floor(d/86400000);
-  var h = Math.floor(d%86400000/3600000);
-  var m = Math.floor(d%3600000/60000);
-  var s = Math.floor(d%60000/1000);
-  document.getElementById('timer').textContent = days + ' дн ' + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
-}
-tick(); setInterval(tick,1000);
+var T=new Date('2027-05-26T07:50:00+03:00').getTime();
+function tick(){var n=Date.now(),d=Math.max(0,T-n);
+var dd=Math.floor(d/864e5),hh=Math.floor(d%864e5/36e5),mm=Math.floor(d%36e5/6e4),ss=Math.floor(d%6e4/1e3);
+document.getElementById('dd').textContent=dd;
+document.getElementById('hh').textContent=('0'+hh).slice(-2);
+document.getElementById('mm').textContent=('0'+mm).slice(-2);
+document.getElementById('ss').textContent=('0'+ss).slice(-2);}
+tick();setInterval(tick,1000);
 </script>
 </body>
 </html>
