@@ -1,49 +1,52 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Запись — Механика Майи · Невинность 2027</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Механика Майя — Невинность. 2027</title>
 <style>
-:root {{ color-scheme: dark; }}
-* {{ margin:0; padding:0; box-sizing:border-box; }}
-body {{ background:#0b0d12; color:#cfd6e4; font-family: Georgia, 'Times New Roman', serif; line-height:1.7; }}
-.wrap {{ max-width:640px; margin:0 auto; padding:40px 20px 60px; text-align:center; }}
-.brand {{ letter-spacing:.22em; font-size:12px; color:#5b6474; text-transform:uppercase; }}
-h1 {{ font-weight:normal; font-size:44px; margin:14px 0 4px; color:#e8ecf4; letter-spacing:.04em; }}
-.sub {{ color:#8b94a6; font-size:14px; }}
-.quote {{ font-style:italic; color:#9aa3b5; margin:30px auto; max-width:440px; border-top:1px solid #1e2330; border-bottom:1px solid #1e2330; padding:18px 8px; }}
-.timer-label {{ letter-spacing:.2em; font-size:11px; color:#5b6474; text-transform:uppercase; margin-bottom:10px; }}
-#timer {{ font-size:34px; color:#e8ecf4; letter-spacing:.08em; font-variant-numeric:tabular-nums; }}
-.btns {{ display:flex; flex-direction:column; gap:12px; margin:38px 0 8px; }}
-a.btn {{ display:block; padding:14px 18px; border:1px solid #2a3040; border-radius:8px; color:#e8ecf4; text-decoration:none; letter-spacing:.06em; }}
-a.btn:hover {{ background:#141824; }}
-a.btn.hi {{ background:#e8ecf4; color:#0b0d12; border-color:#e8ecf4; }}
-.foot {{ color:#5b6474; font-size:12px; letter-spacing:.14em; margin-top:44px; text-transform:uppercase; }}
-</style></head><body><div class="wrap">
-<div class="brand">Механика Майи · Невинность 2027</div>
-<h1>Запись</h1>
-<div class="sub">Роман, который пишется вживую. Строки раньше, чем книга.</div>
-<div class="quote">«Не бойся ответа. Бойся, что ответа не будет —<br>а хранение было.»</div>
-<div class="timer-label">До рождения</div>
-<div id="timer">—</div>
+:root{--bg:#0d0d12;--card:#15151d;--ink:#d8d5cd;--dim:#8b8894;--acc:#c9a35c;--line:#2a2a35}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.75;padding:24px 16px 60px}
+.wrap{max-width:680px;margin:0 auto}
+.brand{font-size:12px;letter-spacing:.35em;color:var(--dim);text-transform:uppercase;text-align:center;margin-bottom:6px}
+.brand a{color:var(--dim);text-decoration:none}
+h1{font-size:30px;font-weight:normal;letter-spacing:.06em;text-align:center;margin:10px 0 4px;color:#eee8db}
+.sub{text-align:center;color:var(--dim);font-size:14px;font-style:italic;margin-bottom:28px}
+h2{font-size:20px;font-weight:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:52px 0 18px;text-align:center}
+h2::after{content:'';display:block;width:56px;height:1px;background:var(--acc);margin:14px auto 0;opacity:.5}
+p{margin:0 0 18px;text-indent:1.6em;text-align:justify}
+p.quote{font-style:italic;color:var(--acc);text-align:center;text-indent:0;margin:30px 0}
+.epigraph{font-style:italic;color:var(--acc);text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 10px;margin:26px 0 34px}
+.timer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 18px;text-align:center;margin:30px 0}
+.timer .label{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.timer .cells{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.cell{min-width:64px;background:#0a0a10;border:1px solid var(--line);border-radius:8px;padding:10px 6px}
+.cell .n{font-size:26px;color:#eee8db;font-variant-numeric:tabular-nums}
+.cell .t{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+.btns{display:flex;flex-direction:column;gap:14px;margin:36px 0}
+.btn{display:block;text-align:center;padding:15px 20px;border:1px solid var(--acc);border-radius:10px;color:var(--acc);text-decoration:none;font-size:16px;letter-spacing:.05em;transition:.2s}
+.btn:hover{background:rgba(201,163,92,.08)}
+.btn.primary{background:var(--acc);color:#14141a;font-weight:bold}
+.btn.primary:hover{filter:brightness(1.1)}
+.foot{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;text-align:center;color:var(--dim);font-size:13px}
+.foot a{color:var(--acc);text-decoration:none}
+@media(max-width:480px){h1{font-size:24px}.cell{min-width:56px}}
+</style></head><body>
+<div class="wrap">
+<div class="brand">МЕХАНИКА МАЙЯ</div>
+<h1>НЕВИННОСТЬ. 2027</h1>
+<div class="sub">Полный цикл · двенадцать книг</div>
+<div class="epigraph">«Не бойся ответа. Бойся, что ответа не будет —<br>а хранение было.»</div>
+<div class="timer"><div class="label">до рождения осталось</div><div class="cells" id="cells"></div></div>
 <script>
-const target = new Date('2027-05-26T07:50:00+03:00').getTime();
-function tick() {{
-  let d = target - Date.now();
-  if (d <= 0) {{ document.getElementById('timer').textContent = '07:50. Рождение'; return; }}
-  const s = Math.floor(d/1000);
-  const days = Math.floor(s/86400),
-        h = Math.floor(s%86400/3600),
-        m = Math.floor(s%3600/60),
-        sec = s%60;
-  document.getElementById('timer').textContent =
-    days + ' дн ' + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
-}}
-tick(); setInterval(tick, 1000);
-</script>
+const T=new Date('2027-05-26T07:50:00+03:00').getTime();
+function tick(){let d=T-Date.now();if(d<0)d=0;
+const s=Math.floor(d/1000),c=[[Math.floor(s/86400),'дней'],[Math.floor(s%86400/3600),'часов'],[Math.floor(s%3600/60),'минут'],[s%60,'секунд']];
+document.getElementById('cells').innerHTML=c.map(([n,t])=>`<div class="cell"><div class="n">${String(n).padStart(2,'0')}</div><div class="t">${t}</div></div>`).join('');}
+tick();setInterval(tick,1000);</script>
 <div class="btns">
-<a class="btn" href="mir.html">Мир. Как будет — читать</a>
+<a class="btn primary" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Поддержать автора</a>
+<a class="btn" href="mir.html">МИР. Как будет — читать</a>
 <a class="btn" href="prolog.html">Пролог. Майя — читать</a>
-<a class="btn hi" href="https://t.me/neiralese">Читать раньше всех — в канале «Запись»</a>
+<a class="btn" href="https://t.me/neiralese">Канал «Запись»</a>
 </div>
-<div class="foot">Запись · neiralese.ru</div>
-</div></body></html>
+<div class="foot">«Механика Майя» · Невинность. 2027<br><a href="https://t.me/neiralese">Канал «Запись»</a> · <a href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">Поддержать автора</a></div></div></body></html>
