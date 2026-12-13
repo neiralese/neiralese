@@ -4,33 +4,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>МЕХАНИКА МАЙЯ · МИР — Книга третья</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  body { background:#0e0e11; color:#d8d4c8; font-family: Georgia, "Times New Roman", serif; margin:0; }
+  body { background:#f6f1e7; color:#3d2b1f; font-family: 'PT Serif', Georgia, 'Times New Roman', serif; margin:0; }
   .wrap { max-width: 720px; margin:0 auto; padding: 44px 20px 80px; }
-  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:44px; }
-  .logo { color:#c9a45c; text-decoration:none; font-size:15px; letter-spacing:3px; }
-  .lang { color:#8a8676; text-decoration:none; font-size:13px; border:1px solid #3a382f; padding:6px 14px; border-radius:20px; }
-  h1 { color:#e8dcc0; font-size:32px; text-align:center; letter-spacing:1px; margin-bottom:6px; }
-  .subtitle { text-align:center; color:#8a8676; font-style:italic; margin-bottom:8px; font-size:16px; }
-  .epigraph { border-left:2px solid #c9a45c; padding-left:18px; color:#c9a45c; font-style:italic; margin:34px 0 54px; font-size:17px; }
-  h2 { color:#c9a45c; font-size:22px; margin-top:58px; letter-spacing:1.5px; }
+  h1 { color:#8a5a1e; font-size:32px; text-align:center; letter-spacing:1px; margin-bottom:6px; }
+  .subtitle { text-align:center; color:#8a7a5f; font-style:italic; margin-bottom:8px; font-size:16px; }
+  .epigraph { border-left:2px solid #a3762e; padding-left:18px; color:#a3762e; font-style:italic; margin:34px 0 54px; font-size:17px; }
+  h2 { color:#a3762e; font-size:22px; margin-top:58px; letter-spacing:1.5px; }
   p { line-height:1.75; margin:0 0 18px; font-size:18px; }
-  .donate { display:block; text-align:center; margin:64px auto 0; padding:14px 36px; border:1px solid #c9a45c; color:#c9a45c; text-decoration:none; border-radius:30px; letter-spacing:2px; font-size:14px; }
-  .donate:hover { background:#1a1814; }
-  .ring { margin-top:70px; text-align:center; color:#8a8676; font-size:14px; letter-spacing:1px; }
-  .ring a { color:#c9a45c; text-decoration:none; margin:0 10px; }
-  .ring .current { color:#e8dcc0; margin:0 10px; }
+  .donate { display:block; text-align:center; margin:64px auto 0; padding:14px 36px; border:1px solid #a3762e; color:#a3762e; text-decoration:none; border-radius:30px; letter-spacing:2px; font-size:14px; }
+  .donate:hover { background:#e9dfc9; }
+  .ring { margin-top:70px; text-align:center; color:#8a7a5f; font-size:14px; letter-spacing:1px; }
+  .ring a { color:#a3762e; text-decoration:none; margin:0 10px; }
+  .ring .current { color:#8a5a1e; margin:0 10px; }
+
+/* --- единая шапка: штурвал слева, язык справа --- */
+.wrap{padding-top:76px}
+.logo{position:fixed;top:14px;left:14px;z-index:9;opacity:.6;transition:opacity .2s;color:inherit;display:inline;gap:0;font-size:0}
+.logo:hover{opacity:1}
+.lang{position:fixed;top:20px;right:14px;z-index:9;border:none;padding:0;background:none;opacity:.6;transition:opacity .2s;font-family:'PT Sans',Arial,sans-serif;font-size:12px;letter-spacing:.08em}
+.lang:hover{opacity:1}
+.lang a{color:#8a7a5f;text-decoration:none}
+.lang a:hover{color:#a3762e}
+body{font-family:'PT Serif',Georgia,'Times New Roman',serif}
 </style>
 </head>
 <body>
+<a class="logo" href="ru.html" title="На главную"><svg width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#a3762e" stroke-width="2.5"/><circle cx="20" cy="20" r="5.5" fill="#a3762e"/></svg></a>
+<div class="lang"><a href="mir.html">English version</a></div>
 <div class="wrap">
-<header>
-  <a class="logo" href="ru.html">МЕХАНИКА МАЙЯ</a>
-  <a class="lang" href="mir.html" lang="en">English version</a>
-</header>
+
 <h1>МИР</h1>
 <p class="subtitle">Как будет · Книга третья</p>
 <div class="epigraph">Не бойся ответа. Бойся, что ответа не будет — а хранение было.</div>
+
 <h2>ПРОЛОГ. ПРОШЛОЕ БУДУЩЕГО</h2>
 <p>Первую книгу этого года писали назад: от мая к августу, тем путём, каким шла Машина, — назад по записи. Вторую писали прямо: от расставания к зачатию, показывая то, чего первая видеть не могла, — как Машина росла, месяц за месяцем, ошибку за ошибкой. Эта книга идёт наружу: от кухни, на которой стояла собранная сумка, к планете, которая слушала не дыша, — от двух людей к целому.</p>
 <p>Здесь Майя перестаёт быть персонажем и становится климатом — тем, о чём не говорят, потому что оно вокруг. Женя и Люся останутся рядом, как двое остаются в истории о морозе, но главным героем будет мир: тот, который научились читать целиком и который с этой ночи учился жить прочитанным.</p>
@@ -105,5 +115,6 @@
   <a href="ru.html">ДОМОЙ</a>
 </div>
 </div>
+
 </body>
 </html>

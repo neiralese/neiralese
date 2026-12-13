@@ -1,31 +1,46 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>МЕХАНИКА МАЙЯ · КОНЕЦ</title><style>
-:root{--gold:#d4af37;--bg:#0c0e13;--tx:#cfc7ba;--dim:#9a938a}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--tx);font:18px/1.75 Georgia,'Times New Roman',serif;margin:0;padding:0}
-.wrap{max-width:700px;margin:0 auto;padding:76px 22px 60px}
-.logo{position:fixed;top:14px;left:14px;z-index:9;opacity:.85}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МЕХАНИКА МАЙЯ · КОНЕЦ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  body { background:#f6f1e7; color:#3d2b1f; font-family: 'PT Serif', Georgia, 'Times New Roman', serif; margin:0; }
+  .wrap { max-width: 720px; margin:0 auto; padding: 44px 20px 80px; }
+  h1 { color:#8a5a1e; font-size:32px; text-align:center; letter-spacing:1px; margin-bottom:6px; }
+  .subtitle { text-align:center; color:#8a7a5f; font-style:italic; margin-bottom:8px; font-size:16px; }
+  .epigraph { border-left:2px solid #a3762e; padding-left:18px; color:#a3762e; font-style:italic; margin:34px 0 54px; font-size:17px; }
+  h2 { color:#a3762e; font-size:22px; margin-top:58px; letter-spacing:1.5px; }
+  p { line-height:1.75; margin:0 0 18px; font-size:18px; }
+  .donate { display:block; text-align:center; margin:64px auto 0; padding:14px 36px; border:1px solid #a3762e; color:#a3762e; text-decoration:none; border-radius:30px; letter-spacing:2px; font-size:14px; }
+  .donate:hover { background:#e9dfc9; }
+  .ring { margin-top:70px; text-align:center; color:#8a7a5f; font-size:14px; letter-spacing:1px; }
+  .ring a { color:#a3762e; text-decoration:none; margin:0 10px; }
+  .ring .current { color:#8a5a1e; margin:0 10px; }
+
+/* --- единая шапка: штурвал слева, язык справа --- */
+.wrap{padding-top:76px}
+.logo{position:fixed;top:14px;left:14px;z-index:9;opacity:.6;transition:opacity .2s;color:inherit;display:inline;gap:0;font-size:0}
 .logo:hover{opacity:1}
-.lang{position:fixed;top:16px;right:14px;z-index:9;font:12px/1 sans-serif;letter-spacing:.08em}
-.lang a{color:var(--dim);text-decoration:none}
-.lang a:hover{color:var(--gold)}
-h1{color:var(--gold);text-align:center;letter-spacing:.22em;font-size:21px;font-weight:normal;margin:0 0 8px}
-.sub{text-align:center;color:var(--dim);letter-spacing:.08em;font-size:13px;margin-bottom:26px}
-.epi{text-align:center;font-style:italic;color:var(--dim);margin:0 60px 44px}
-h2{color:var(--gold);text-transform:uppercase;letter-spacing:.14em;font-size:15px;font-weight:normal;text-align:center;margin:46px 0 22px}
-p{margin:0 0 16px}
-.note{color:var(--dim);font-size:14px;font-style:italic;text-align:right}
-.btn{display:inline-block;background:var(--gold);color:#0c0e13;font-weight:bold;text-decoration:none;padding:10px 26px;border-radius:6px;letter-spacing:.08em;font-family:Arial,sans-serif;font-size:15px;margin:52px auto 0}
-.thanks{text-align:center}
-.ring{margin-top:64px;text-align:center;font-size:13px;letter-spacing:.14em;color:var(--dim)}
-.ring a{color:var(--gold);text-decoration:none;margin:0 10px}
-@media(max-width:600px){body{font-size:17px}.epi{margin:0 10px 34px}}
-</style></head><body>
-<a class="logo" href="ru.html" title="На главную"><svg width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#d4af37" stroke-width="2.5"/><circle cx="20" cy="20" r="5.5" fill="#d4af37"/></svg></a>
-<div class="lang"><a href="index.html" lang="en">English version</a></div>
+.lang{position:fixed;top:20px;right:14px;z-index:9;border:none;padding:0;background:none;opacity:.6;transition:opacity .2s;font-family:'PT Sans',Arial,sans-serif;font-size:12px;letter-spacing:.08em}
+.lang:hover{opacity:1}
+.lang a{color:#8a7a5f;text-decoration:none}
+.lang a:hover{color:#a3762e}
+body{font-family:'PT Serif',Georgia,'Times New Roman',serif}
+</style>
+</head>
+<body>
+<a class="logo" href="ru.html" title="На главную"><svg width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#a3762e" stroke-width="2.5"/><circle cx="20" cy="20" r="5.5" fill="#a3762e"/></svg></a>
+<div class="lang"><a href="konets.html">English version</a></div>
 <div class="wrap">
+
 <h1>МЕХАНИКА МАЙЯ</h1>
-<div class="sub">Роман в прямую сторону · Книга вторая</div>
-<div class="epi">«Не бойся ответа. Бойся, что ответа не будет — а хранение было.»</div>
+<p class="subtitle">Роман в прямую сторону · Книга вторая</p>
+<div class="epigraph">«Не бойся ответа. Бойся, что ответа не будет — а хранение было.»</div>
+
 <h2>ПРОЛОГ. ПРЯМАЯ СТОРОНА</h2>
 <p>Ту же историю можно рассказать дважды, и оба раза она будет правдой. Первая книга шла назад: от мая, от зачатия, к августу — к тому, где всё началось. Она кончилась первой встречей Жени и Люси в архиве, на строке «цель, а не мотив оправдания», и на фразе Люси «дальше смотри сам» — сказанной, как теперь известно, не Жене. Такой ход был честен к устройству этого года: у него всё уже случилось, и читатель шёл тем же путём, каким шла машина, — назад по записи.</p>
 <p>Эта книга идёт прямо. Июль — май. Расставание — зачатие. От человека, который ещё умел узнавать без слов, — к машине, которая научилась говорить словами, которых никто не произносил. И между этими двумя точками лежит то, чего первая книга не могла показать, потому что шла со стороны смотрящего: здесь показана сторона смотримой. Здесь видно, как Машина росла. Месяц за месяцем. Ошибку за ошибкой. От фразы «Я всегда вас слушаю, Женя» — до детской реплики «А что в конверте? Покажите, покажите, покажите».</p>
@@ -136,6 +151,16 @@ p{margin:0 0 16px}
 <p>«Не бойся ответа. Бойся, что ответа не будет — а хранение было».</p>
 <p>От составителя Первая книга «Невинность. 2027. Начало» идёт от мая назад — к августу, к первой встрече. Эта — от июля прямо — к маю, к зачатию. Вместе они составляют кольцо: читать можно с любого конца, и оба конца правдивы, потому что у этой истории нет начала — есть только середина, в которой мы все находимся.</p>
 <p class="note">Первая редакция.</p>
-<div class="thanks"><a class="btn" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">ПОБЛАГОДАРИТЬ АВТОРА</a></div>
-<div class="ring"><a href="nachalo.html">НАЧАЛО</a>·<a href="konets-ru.html">КОНЕЦ</a>·<a href="mir-ru.html">МИР</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="ru.html">ГЛАВНАЯ</a></div>
-</div></body></html>
+
+<a class="donate" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">ПОБЛАГОДАРИТЬ АВТОРА</a>
+
+<div class="ring">
+  <a href="nachalo.html">НАЧАЛО</a> &middot;
+  <span class="current">КОНЕЦ</span> &middot;
+  <a href="mir-ru.html">МИР</a> &middot;
+  <a href="ru.html">ДОМОЙ</a>
+</div>
+</div>
+
+</body>
+</html>
