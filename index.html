@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -72,8 +72,16 @@ header{position:static;border:none;background:none}
 </style>
 </head>
 <body>
-<a class="logo" href="ru.html" title="На главную"><svg width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#a3762e" stroke-width="2.5"/><circle cx="20" cy="20" r="5.5" fill="#a3762e"/></svg></a>
-<div class="lang"><a href="index.html">English version</a></div>
+<script>
+(function(){
+  var lang = (navigator.language || '').toLowerCase();
+  if (lang.indexOf('ru') !== 0) {
+    location.replace('en.html');
+  }
+})();
+</script>
+<a class="logo" href="index.html" title="На главную"><svg width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#a3762e" stroke-width="2.5"/><circle cx="20" cy="20" r="5.5" fill="#a3762e"/></svg></a>
+<div class="lang"><a href="en.html">English version</a></div>
 <div class="wrap">
 <div class="reccam">
   <div class="reccam-frame">
@@ -132,15 +140,15 @@ header{position:static;border:none;background:none}
 
 <!-- TRAILER -->
 <section class="trailer" style="text-align:center; margin:60px auto; padding:0 20px;">
-  <h2 style="letter-spacing:0.3em; font-size:0.9em; text-transform:uppercase;">TRAILER</h2>
+  <h2 style="letter-spacing:0.3em; font-size:0.9em; text-transform:uppercase;">ТРЕЙЛЕР</h2>
   <video controls playsinline preload="metadata"
          style="width:100%; max-width:860px; border-radius:8px; display:block; margin:24px auto 0; background:#000;">
     <source src="trailer.mp4" type="video/mp4">
-    Your browser does not support embedded video.
+    Ваш браузер не поддерживает встроенное видео.
   </video>
 </section>
 <!-- END TRAILER -->
- 
+
 <footer>NEIRALESE &middot; <a href="https://neiralese.ru">neiralese.ru</a> &middot; Трилогия вышла раньше срока.</footer>
 </div>
 <script>
