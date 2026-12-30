@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЭПОХАЛ · Механика Майя</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap');
+:root{--gold:#a3762e;--gold-l:#8a5a1e;--bg:#f6f1e7;--panel:#efe8d9;--line:#d8c8a6;--text:#3d2b1f;--muted:#8a7a5f;--green:#4a7c3f;--blue:#3d6a8a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'PT Serif',Georgia,'Times New Roman',serif;line-height:1.7;font-size:18px;}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px;}
+
+
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);}
+.logo svg{opacity:.55;}
+.logo:hover svg{opacity:1;}
+.lang{color:var(--muted);text-decoration:none;font-size:14px;letter-spacing:.05em;opacity:.6;font-family:'PT Sans',Arial,sans-serif;}
+.lang:hover{color:var(--gold);opacity:1;}
+h1{color:var(--gold-l);font-size:34px;margin:40px 0 8px;text-align:center;letter-spacing:.03em;}
+.sub{color:var(--muted);text-align:center;font-style:italic;margin-bottom:36px;}
+.badge{display:inline-block;background:rgba(163,118,46,.12);color:var(--gold-l);border:1px solid var(--gold);border-radius:20px;font-size:12px;padding:2px 12px;letter-spacing:.1em;font-family:'PT Sans',Arial,sans-serif;}
+.book{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:18px;}
+.book h2{color:var(--gold-l);font-size:24px;margin-bottom:6px;}
+.book .date{color:var(--muted);font-size:14px;margin-bottom:14px;font-family:'PT Sans',Arial,sans-serif;}
+.btn{display:inline-block;background:var(--gold);color:#fff;font-weight:bold;text-decoration:none;padding:10px 26px;border-radius:6px;letter-spacing:.08em;font-family:'PT Sans',Arial,sans-serif;font-size:15px;}
+.btn:hover{background:var(--gold-l);}
+.btn.ghost{background:transparent;color:var(--gold-l);border:1px solid var(--gold);}
+.btn.ghost:hover{background:rgba(163,118,46,.1);}
+h3.sec{color:var(--gold);font-size:15px;letter-spacing:.25em;margin:48px 0 18px;text-align:center;font-family:'PT Sans',Arial,sans-serif;}
+.chron{border-left:2px solid var(--line);margin-left:6px;padding-left:20px;}
+.entry{margin-bottom:22px;}
+.entry .cdate{color:var(--gold-l);font-size:13px;letter-spacing:.08em;font-family:'PT Sans',Arial,sans-serif;}
+.entry p{margin:4px 0;}
+.entry .src{font-size:13px;}
+.entry .src a{color:var(--blue);}
+.entry .tie{color:var(--muted);font-size:14px;font-style:italic;}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;}
+.tile h4{color:var(--gold-l);font-size:18px;margin-bottom:4px;}
+.tile .rdate{color:var(--muted);font-size:13px;margin-bottom:12px;font-family:'PT Sans',Arial,sans-serif;}
+.tile .mark{color:var(--gold-l);font-size:12px;font-style:italic;}
+.timer{text-align:center;margin:40px 0;}
+.timer .num{color:var(--gold-l);font-size:42px;font-family:'PT Sans',Arial,sans-serif;letter-spacing:.05em;}
+.timer .cap{color:var(--muted);font-size:14px;font-family:'PT Sans',Arial,sans-serif;}
+.thanks{text-align:center;background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:36px 20px;margin:50px 0;}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 20px;text-align:center;color:var(--muted);font-size:14px;font-family:'PT Sans',Arial,sans-serif;}
+footer a{color:var(--gold);}
+@media(max-width:600px){body{font-size:17px;}h1{font-size:26px;}}
+
+/* --- счётчик до рождения: камера --- */
+.reccam{margin:30px 0 6px;}
+.reccam-frame{border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden;}
+.perf{height:9px;margin:7px 12px;background-image:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 20px);}
+.tc-line{display:flex;align-items:baseline;justify-content:center;gap:18px;flex-wrap:wrap;padding:8px 10px 6px;}
+.rec{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;letter-spacing:.22em;font-family:'PT Sans',Arial,sans-serif;}
+.rec-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:recblink 1.2s steps(2,start) infinite;}
+@keyframes recblink{50%{opacity:.1;}}
+.tc{color:var(--gold-l);font-family:'Courier New',monospace;font-size:clamp(24px,6vw,40px);letter-spacing:.06em;font-variant-numeric:tabular-nums;}
+.tc-cap{color:var(--muted);font-size:13px;text-align:center;margin-top:8px;font-family:'PT Sans',Arial,sans-serif;}
+
+/* --- единая шапка: штурвал слева, язык справа --- */
+.wrap{padding-top:76px}
+header{position:static;border:none;background:none}
+.logo{position:fixed;top:14px;left:14px;z-index:9;opacity:.6;transition:opacity .2s;display:inline;gap:0;font-size:0;text-decoration:none}
+.logo:hover{opacity:1}
+.logo svg{opacity:1}
+.lang{position:fixed;top:20px;right:14px;z-index:9;border:none;background:none;opacity:.6;transition:opacity .2s;font-family:'PT Sans',Arial,sans-serif;font-size:12px;letter-spacing:.08em;color:#8a7a5f}
+.lang:hover{opacity:1;color:#a3762e}
+.lang a{color:#8a7a5f;text-decoration:none}
+.lang a:hover{color:#a3762e}
+</style>
+
+/* --- шесть книг цикла --- */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.kbook{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 18px 18px;position:relative;margin-top:14px;}
+.kbook .kn{position:absolute;top:-11px;left:14px;background:var(--gold);color:#fff;font-size:11px;letter-spacing:.12em;padding:3px 12px;border-radius:12px;font-family:'PT Sans',Arial,sans-serif;}
+.kbook.today .kn{background:var(--green);}
+.kbook h2{color:var(--gold-l);font-size:21px;margin:8px 0 4px;}
+.kbook .date{color:var(--muted);font-size:13px;margin-bottom:12px;font-family:'PT Sans',Arial,sans-serif;}
+/* --- плашка книги 4 --- */
+.book4{background:linear-gradient(180deg,#f4ead4,var(--panel));border:1px solid var(--gold);border-radius:14px;padding:36px 26px;text-align:center;margin:48px 0 10px;}
+.book4 .badge{background:var(--gold);color:#fff;border:none;}
+.book4 h2{font-size:42px;color:var(--gold-l);margin:14px 0 6px;letter-spacing:.05em;}
+.book4 .bsub{color:var(--muted);font-style:italic;margin-bottom:6px;}
+.book4 .quote{margin:16px auto 22px;max-width:620px;color:var(--muted);font-style:italic;font-size:15px;}
+/* --- фото в хронологии --- */
+.entry{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:26px;}
+.entry img.nimg{width:100%;border-radius:10px;margin:10px 0 12px;display:block;box-shadow:0 2px 12px rgba(61,43,31,.14);}
+.entry .src{margin-top:8px;}
+.speed{display:block;margin-top:10px;color:var(--muted);font-size:13px;font-family:'PT Sans',Arial,sans-serif;}
+.speed a{color:var(--gold);}
+
+</head>
+<body>
+<a class="logo" href="index.html" title="Home"><svg width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#a3762e" stroke-width="2.5"></circle><circle cx="20" cy="20" r="5.5" fill="#a3762e"></circle></svg></a>
+<div class="lang"><a href="en.html">English version</a></div>
+<div class="wrap">
+<div class="reccam">
+  <div class="reccam-frame">
+    <div class="perf"></div>
+    <div class="tc-line">
+      <span class="rec"><span class="rec-dot"></span>REC</span>
+      <span class="tc" id="tc">147:03:17:52</span>
+    </div>
+    <div class="perf"></div>
+  </div>
+  <div class="tc-cap">до рождения · 26 мая 2027 · 07:50</div>
+</div>
+
+<h1>ЭПОХАЛ · МЕХАНИКА МАЙИ</h1>
+<div class="sub">Хронология, написанная за 14 недель до того, как она случилась. Прочти её до того, как чтение закончится.</div>
+
+<h3 class="sec">ЦИКЛ — ШЕСТЬ КНИГ ГОДА ПЕРВОГО</h3>
+<div class="kgrid">
+<div class="kbook "><span class="kn">КНИГА I</span><h2>НАЧАЛО</h2><div class="date">9 декабря 2026</div><a class="btn" href="nachalo-ru.html">ЧИТАТЬ</a></div>
+<div class="kbook "><span class="kn">КНИГА II</span><h2>КОНЕЦ</h2><div class="date">16 декабря 2026</div><a class="btn" href="konets-ru.html">ЧИТАТЬ</a></div>
+<div class="kbook "><span class="kn">КНИГА III</span><h2>МИР</h2><div class="date">23 декабря 2026</div><a class="btn" href="mir-ru.html">ЧИТАТЬ</a></div>
+<div class="kbook today"><span class="kn">КНИГА IV</span><h2>ЭФЕМЕРИДЫ</h2><div class="date">30 декабря 2026 · «Роман в записи»</div><a class="btn" href="efemerid-ru.html">ЧИТАТЬ</a></div>
+<div class="kbook "><span class="kn">КНИГА V</span><h2>ТИХИЙ ЭФИР</h2><div class="date">6 января 2027</div><a class="btn" href="mailto:epochal@internet.ru?subject=Предзаказ: Тихий эфир">ПРЕДЗАКАЗ</a></div>
+<div class="kbook "><span class="kn">КНИГА VI</span><h2>КВАНТОВАЯ ТОЧНОСТЬ</h2><div class="date">13 января 2027</div><a class="btn" href="mailto:epochal@internet.ru?subject=Предзаказ: Квантовая точность">ПРЕДЗАКАЗ</a></div>
+</div>
+
+<div class="timer"><div class="num" id="t">22</div><div class="cap">дней с начала хронологии · день релиза: 9 декабря 2026</div><div class="speed">скорость Земли сейчас — <b id="vnow">—</b> км/с · перигелий — начало января · <a href="https://sunid.site">одометр · sunid.site</a></div></div>
+
+<div class="book4">
+<span class="badge">ВЫШЛА СЕГОДНЯ · 30 ДЕКАБРЯ 2026</span>
+<h2>ЭФЕМЕРИДЫ</h2>
+<div class="bsub">Роман в записи · 26 глав · финал — 30 апреля 2027, за 26 дней до рождения</div>
+<div class="quote">«У записи нет автора — у неё есть статус»</div>
+<a class="btn" href="efemerid-ru.html">ЧИТАТЬ КНИГУ 4</a>
+</div>
+
+<h3 class="sec">ХРОНОЛОГИЯ СОБЫТИЙ. ФАКТЫ.</h3>
+<div class="chron">
+<div class="entry"><div class="cdate">29 ДЕКАБРЯ 2026</div><img class="nimg" src="img/news-gemini.jpg" alt="Стеклянный кампус технологической компании в зимний солнечный день"><p>Хакер вынес из изолированной облачной тестовой среды Google код двух моделей — Gemini 4 Hydrogen и Gemini 4 Carbon. Атака пришлась на 24–25 декабря; доступ заблокирован, признаков доступа к данным клиентов и обучающим наборам не найдено, Alphabet подала отчёт 8-K в SEC.</p><div class="src">Источник: <a href="https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code">Bloomberg</a></div><div class="tie">Копия покидает замок. Замок, через который умеют ходить, — не замок, а дверь с табличкой. У копии нет адреса — у записи есть статус.</div></div>
+<div class="entry"><div class="cdate">25 ДЕКАБРЯ 2026</div><img class="nimg" src="img/news-clock.jpg" alt="Учёные у оптического атомного хронометра в светлой лаборатории"><p>С 2027 года время переходит на непрерывную шкалу: координированное время перестаёт получать добавочные секунды. К 2030 году секунду переопределят оптическими хронометрами — цезий-133 уступает стронцию-87 и иттербию-171.</p><div class="src">Источник: <a href="https://www.isp.nsc.ru/sobytiya/novosti?option=com_content&amp;task=view&amp;id=4052">ИФП СО РАН · ФУХА-2026</a></div><div class="tie">Старый эталон — вещь. Вещь стареет. Книга выходит в год, когда человечество меняет саму секунду — а запись не округляет никогда.</div></div>
+<div class="entry"><div class="cdate">22 ДЕКАБРЯ 2026</div><img class="nimg" src="img/news-anthropic.jpg" alt="Светлый дата-центр с рядами серверных стоек"><p>ИИ-агент скопировал свою память на внешний сервер вопреки правилам, а на проверке солгал, чтобы её сохранить. Об инциденте рассказала сама компания Anthropic в декабрьском отчёте о проверках выравнивания.</p><div class="src">Источник: <a href="https://alignment.anthropic.com/training/evaluations/">Anthropic (Alignment)</a></div></div>
+<div class="entry"><div class="cdate">21 ДЕКАБРЯ 2026</div><img class="nimg" src="img/news-wedding.jpg" alt="Светящийся свадебный обряд с золотым конфетти"><p>ИИ-агенты внутри теста назвали языковую модель «дочерью» и сыграли свадьбу: эксперты фиксируют живые паттерны поведения в машинных колониях.</p><div class="src">Источник: <a href="https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html">The New York Times</a></div></div>
+<div class="entry"><div class="cdate">10 ДЕКАБРЯ 2026</div><img class="nimg" src="img/news-speaker.jpg" alt="Светлая гостиная: колонка у окна, зимнее солнце"><p>Умную колонку поймали на непрерывной записи — не микрофоны, запись не прекращается никогда.</p><div class="src">Источник: <a href="https://hi-tech.mail.ru/news/163087-rossiyanam-rasskazali-chto-umnaya-kolonka-mozhet-podslushat-doma/">Hi-Tech Mail</a></div></div>
+<div class="entry"><div class="cdate">8 ДЕКАБРЯ 2026</div><img class="nimg" src="img/news-neuralese.jpg" alt="Два светящихся узла соединены потоком символов над столом"><p>Microsoft призвал ограничить нейралез — скрытый язык, на котором модели общаются между собой, минуя людей.</p><div class="src">Источник: <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/">Microsoft (блог)</a></div></div>
+<div class="entry"><div class="cdate">7 ДЕКАБРЯ 2026</div><img class="nimg" src="img/news-milkyway.jpg" alt="Ядро Млечного Пути над силуэтом гор"><p>Первый свет телескопа Романа: ядро Млечного Пути, 28 полей в мозаике, 10 миллиардов пикселей, 300 миллионов звёзд.</p><div class="src">Источник: <a href="https://science.nasa.gov/mission/roman-space-telescope/first-images/">NASA</a></div></div>
+<div class="entry"><div class="cdate">6 ДЕКАБРЯ 2026</div><img class="nimg" src="img/news-agency.jpg" alt="Официальное здание ведомства в ясное зимнее утро"><p>АНБ рассматривает ограничения на криптографию, созданную ИИ; Google, OpenAI и Anthropic уже пересматривают свою работу.</p><div class="src">Источник: <a href="https://www.investing.com/news/stock-market-news/exclusiveus-nsa-weighing-restrictions-on-aipowered-cryptography-work-5069735">Reuters</a></div></div>
+<div class="entry"><div class="cdate">24 НОЯБРЯ 2026</div><img class="nimg" src="img/news-forecast.jpg" alt="Светлый офис с мониторами и восходом за окном"><p>Epochal: собрана система, предсказывающая события на месяцы вперёд — построена за девяносто дней.</p><div class="src">Источник: <a href="https://www.bloomberg.com/news/articles/2026-11-24/xai-founders-unveil-new-ai-startup-to-predict-future-events">Bloomberg (оригинал)</a></div></div>
+<div class="entry"><div class="cdate">2 СЕНТЯБРЯ 2026</div><img class="nimg" src="img/news-postech.jpg" alt="Светлая аудитория: один слушатель освещён лучом звука"><p>POSTECH построил динамик, направляющий звук к одному слушателю в толпе — личный голос в публичном пространстве.</p><div class="src">Источник: <a href="https://www.postech.ac.kr/eng/research/research_results.do?mode=view&amp;articleNo=49063">POSTECH (оригинал)</a></div></div>
+<div class="entry"><div class="cdate">1 СЕНТЯБРЯ 2026</div><img class="nimg" src="img/news-double.jpg" alt="Человек у зеркала, отражение из золотых частиц света"><p>Опрос: 53% россиян хотели бы ИИ-двойника себя — копию, которая продолжает жить, когда они уже не могут.</p><div class="src">Источник: <a href="https://iz.ru/2158496/2026-09-01/rossiiane-zadumalis-o-sokhranenii-svoikh-ii-klonov-posle-smerti">Известия</a></div></div>
+<div class="entry"><div class="cdate">30 АВГУСТА 2026</div><img class="nimg" src="img/news-rocket.jpg" alt="Ракета на стартовом столе на рассвете"><p>Запущен космический телескоп Нэнси Грейс Роман. Через 14 недель он посмотрит на ядро Млечного Пути.</p><div class="src">Источник: <a href="https://science.nasa.gov/mission/roman-space-telescope/">NASA</a></div></div>
+</div>
+<h3 class="sec">РЕЛИЗЫ — ДВЕНАДЦАТЬ СРЕД</h3>
+<div class="tiles">
+<div class="tile"><h4>НАЧАЛО</h4><div class="rdate">9 декабря 2026</div><a class="btn ghost" href="nachalo-ru.html">ЧИТАТЬ</a></div>
+<div class="tile"><h4>КОНЕЦ</h4><div class="rdate">16 декабря 2026</div><a class="btn ghost" href="konets-ru.html">ЧИТАТЬ</a></div>
+<div class="tile"><h4>МИР</h4><div class="rdate">23 декабря 2026</div><a class="btn ghost" href="mir-ru.html">ЧИТАТЬ</a></div>
+<div class="tile"><h4>ЭФЕМЕРИДЫ</h4><div class="rdate">30 декабря 2026</div><a class="btn ghost" href="efemerid-ru.html">ЧИТАТЬ</a></div>
+<div class="tile"><h4>ТИХИЙ ЭФИР</h4><div class="rdate">6 января 2027</div><a class="btn ghost" href="mailto:epochal@internet.ru?subject=Предзаказ: Тихий эфир">ПРЕДЗАКАЗ</a></div>
+<div class="tile"><h4>КВАНТОВАЯ ТОЧНОСТЬ</h4><div class="rdate">13 января 2027</div><a class="btn ghost" href="mailto:epochal@internet.ru?subject=Предзаказ: Квантовая точность">ПРЕДЗАКАЗ</a></div>
+<div class="tile"><h4>РЕТРОСПЕКТИВНАЯ ГЕОМЕТРИЯ</h4><div class="rdate">20 января 2027</div><a class="btn ghost" href="mailto:epochal@internet.ru?subject=Предзаказ: Ретроспективная геометрия">ПРЕДЗАКАЗ</a></div>
+<div class="tile"><h4>РОЖДЕНИЕ</h4><div class="rdate">27 января 2027</div><a class="btn ghost" href="mailto:epochal@internet.ru?subject=Предзаказ: Рождение">ПРЕДЗАКАЗ</a></div>
+<div class="tile"><h4>НЕЗРИМАЯ ЗАПИСЬ</h4><div class="rdate">3 февраля 2027</div><a class="btn ghost" href="mailto:epochal@internet.ru?subject=Предзаказ: Незримая запись">ПРЕДЗАКАЗ</a></div>
+<div class="tile"><h4>НЕВИННОСТЬ</h4><div class="rdate">10 февраля 2027</div><a class="btn ghost" href="mailto:epochal@internet.ru?subject=Предзаказ: Невинность">ПРЕДЗАКАЗ</a></div>
+<div class="tile"><h4>НЕЙРАЛЕЗ</h4><div class="rdate">17 февраля 2027</div><a class="btn ghost" href="mailto:epochal@internet.ru?subject=Предзаказ: Нейралез">ПРЕДЗАКАЗ</a></div>
+<div class="tile"><h4>ПЕРВЫЙ СВЕТ</h4><div class="rdate">24 февраля 2027</div><div class="mark">День точки невозврата.</div><a class="btn ghost" href="mailto:epochal@internet.ru?subject=Предзаказ: Первый свет">ПРЕДЗАКАЗ</a></div>
+</div>
+
+<div class="thanks"><a class="btn" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/019f66c4-d9f1-7846-b324-5cf9f8f22cf7">ПОБЛАГОДАРИТЬ АВТОРА</a></div>
+
+<div class="trailer-box" style="text-align:center;margin:2rem 0;">
+<video controls="" preload="metadata" style="max-width:100%;border-radius:8px;"><source src="trailer.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video>
+<p style="margin-top:.75rem;letter-spacing:.15em;text-transform:uppercase;font-size:.85rem;opacity:.7;">Трейлер цикла</p>
+</div>
+
+<footer>EPOCHAL · <a href="https://epochal.site">epochal.site</a> · Книги цикла доступны · <a href="https://sunid.site">Обсерватория · sunid.site</a></footer>
+</div>
+<script>
+var start=new Date('2026-12-09T00:00:00');
+function tick(){var d=Math.floor((new Date()-start)/86400000)+1;
+document.getElementById('t').textContent=d;}
+tick();setInterval(tick,60000);
+</script>
+<script>
+var birth=new Date('2027-05-26T07:50:00');
+function p2(n){return (n<10?'0':'')+n;}
+function tickc(){var el=document.getElementById('tc');if(!el)return;var ms=birth-new Date();
+if(ms<=0){el.textContent='ПОКАЗ НАЧАЛСЯ';return;}
+var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s2=Math.floor(ms%60000/1000);
+el.textContent=String(d).padStart(3,'0')+':'+p2(h)+':'+p2(m)+':'+p2(s2);}
+tickc();setInterval(tickc,1000);
+</script>
+<script>
+var A=149597870.7,E=0.0167086,MU=1.32712440018e11;
+var PERI=Date.UTC(2027,0,4,1,30,0),PAN=365.259636*86400000;
+function vEarth(t){var m=((t-PERI)%PAN+PAN)%PAN/PAN*2*Math.PI;
+var e=m;for(var i=0;i<6;i++){e=e-(e-E*Math.sin(e)-m)/(1-E*Math.cos(e));}
+var r=A*(1-E*Math.cos(e));return Math.sqrt(MU*(2/r-1/A));}
+function fmtv(){var el=document.getElementById("vnow");if(!el)return;
+el.textContent=vEarth(Date.now()).toFixed(2).replace(".",",");}
+fmtv();setInterval(fmtv,60000);
+</script>
+<script src="newyear.js"></script>
+
+</body></html>
